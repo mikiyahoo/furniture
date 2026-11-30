@@ -974,6 +974,7 @@
 
   function setView(view) {
     if (!["feed", "play", "saved", "bag", "you"].includes(view)) return;
+    const previous = els.app.dataset.view;
     els.app.dataset.view = view;
     $$(".m-view").forEach((panel) => {
       const active = panel.dataset.viewPanel === view;
@@ -990,7 +991,12 @@
 
     if (view === "saved") syncSavedUI();
     if (view === "bag") syncCartUI();
-    if (view === "feed") activateFirstFeedItem();
+    if (view === "feed") {
+      // Home always (re)opens on the "Doors, made simple." intro
+      els.feedScroller.scrollTo({ top: 0, behavior: previous === "feed" ? "smooth" : "auto" });
+      syncFeedHead();
+      activateFirstFeedItem();
+    }
     if (view === "play") activateFirstPlayItem();
   }
 
@@ -2294,7 +2300,18 @@
      Init
      ---------------------------------------------------------------------- */
 
+  function resetHomeScroll() {
+    if (els.app.dataset.view !== "feed") return;
+    els.feedScroller.scrollTop = 0;
+    syncFeedHead();
+  }
+
   function init() {
+    // Don't let the browser reopen Home scrolled down to the list
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("pageshow", resetHomeScroll);
+    window.addEventListener("load", resetHomeScroll);
+
     renderCatalog();
     syncSavedUI();
     syncCartUI();

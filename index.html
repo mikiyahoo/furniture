@@ -33,7 +33,7 @@
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h10.5v10H3zM13.5 10h4l3 3v3.5h-7z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/></symbol>
   <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20Z"/><path d="m8 12 2 2m2-6 2 2m2-6 2 2"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 12 8 5 20 4c.5 9-5 15-12 15Z"/><path d="M4 21c2-6 6-9 11-12"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.4 8.6-2.1 4.7-4.7 2.1 2.1-4.7Z"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
@@ -253,7 +253,7 @@
       </div>
     </section>
 
-    <section class="m-view m-view--play" data-view-panel="play" aria-label="Play all doors" hidden>
+    <section class="m-view m-view--play" data-view-panel="play" aria-label="Discover doors" hidden>
       <div class="play-head">
         <div class="play-chips" id="mPlayChips" role="group" aria-label="Filter doors">
           <button class="m-chip is-active" data-filter="all">All</button>
@@ -328,7 +328,8 @@
 
   <nav class="m-tabbar" aria-label="Mobile navigation">
     <button class="m-tab is-active" data-m-view="feed" aria-label="Home"><svg class="icon"><use href="#i-home"/></svg><span>Home</span></button>
-    <button class="m-tab m-tab--play" data-m-view="play" aria-label="Play all doors"><svg class="icon"><use href="#i-play"/></svg><span>Play</span></button>    <button class="m-tab" data-m-view="bag" aria-label="Bag"><svg class="icon"><use href="#i-bag"/></svg><span>Bag</span><span class="m-tab__badge" data-cart-count hidden>0</span></button>
+    <button class="m-tab m-tab--play" data-m-view="play" aria-label="Discover doors"><svg class="icon"><use href="#i-compass"/></svg><span>Discover</span></button>
+    <button class="m-tab" data-m-view="bag" aria-label="Bag"><svg class="icon"><use href="#i-bag"/></svg><span>Bag</span><span class="m-tab__badge" data-cart-count hidden>0</span></button>
   </nav>
 </div>
 
