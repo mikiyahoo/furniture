@@ -1728,24 +1728,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .m-tab span:not(.m-tab__badge) { font-family: var(--sans); font-size: 11px; }
   .m-tab.is-active { background: var(--sky); color: var(--accent); }
 
-  /* raised center Play button */
-  .m-tab--play span:not(.m-tab__badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .m-tab--play .icon {
-    width: 58px;
-    height: 58px;
-    margin-top: -26px;
-    padding: 18px 16px 18px 20px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--cream);
-    fill: currentColor;
-    stroke-width: 1.2;
-    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.94), 0 14px 28px -10px rgba(31, 95, 209, 0.85);
-    transition: transform 0.25s var(--ease), background 0.2s ease;
-  }
-  .m-tab--play:active .icon { transform: scale(0.94); }
-  .m-tab--play.is-active { background: transparent; }
-  .m-tab--play.is-active .icon { background: var(--ink); }
   .m-tab__badge {
     position: absolute;
     top: 5px;

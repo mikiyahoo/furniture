@@ -23,7 +23,7 @@ Then open <http://127.0.0.1:8080>.
 - Saved drawer, cart drawer, finish-sample request, consultation form, contact form, newsletter success
 
 **Mobile**
-- Top bar: wordmark, Search and Account; bottom bar: Home, a raised **Play** button, Bag (Saved doors live under Account)
+- Top bar: wordmark, Search and Account; bottom bar: Home, **Play**, Bag (Saved doors live under Account)
 - Home: a simple full-screen "Doors, made simple." intro, then all doors with category tabs, filter and sort, then a "Make it yours." customize card
 - Play: TikTok-style full-screen feed of every door, one per swipe, with category chips and a counter
 - Right-hand action rail on Play slides: **Contact, Save, Customize, Share** (Customize opens one sheet: customize this door + filters)
