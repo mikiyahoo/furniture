@@ -1051,10 +1051,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--cream);
 }
 
-/* compact contact form: name + email side by side, short message box */
-.contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+/* compact contact form: one field per row, short message box */
+.contact-fields { display: grid; gap: 8px; margin-bottom: 12px; }
 .contact-fields .field { margin: 0; }
-.contact-fields__message { grid-column: 1 / -1; }
 .contact-fields textarea { min-height: 84px; resize: none; }
 .field input::placeholder,
 .field textarea::placeholder { color: var(--muted-2); }
