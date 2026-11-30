@@ -1027,20 +1027,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .consult__form { padding: 34px 32px 30px; }
 .consult__form h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin-bottom: 20px; }
 
-.contact-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+/* Call / Email / Telegram tiles */
+.contact-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
 .contact-quick a {
-  display: flex;
-  align-items: center;
+  display: grid;
+  justify-items: center;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 14px 6px 12px;
   border-radius: var(--r-md);
   background: var(--sky);
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-2);
-  overflow-wrap: anywhere;
+  transition: background 0.2s ease;
 }
-.contact-quick .icon { width: 17px; height: 17px; color: var(--accent); }
+.contact-quick a:hover { background: #cfdff9; }
+.contact-quick .icon {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--cream);
+}
 
 .field { margin-bottom: 12px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1945,7 +1954,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .consult__form { padding: 26px 18px calc(24px + env(safe-area-inset-bottom)); }
   .consult__form h3 { font-size: 26px; padding-right: 48px; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
-  .contact-quick { grid-template-columns: 1fr; }
+
 
   .filter-sheet {
     width: 100%;
