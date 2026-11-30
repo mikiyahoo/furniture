@@ -1080,8 +1080,7 @@
               <span><svg class="icon"><use href="#i-star"/></svg>${product.rating.toFixed(1)}</span>
             </div>
             <div class="feed-actions">
-              <button class="feed-add" data-feed-add="${product.slug}" aria-label="Add ${esc(product.name)} to bag">Add <b>${money(product.price)}</b></button>
-              <button class="feed-details" data-quickview="${product.slug}" aria-label="View ${esc(product.name)} details"><svg class="icon"><use href="#i-arrow-up-right"/></svg></button>
+              <button class="feed-add" data-quickview="${product.slug}" aria-label="Continue with ${esc(product.name)}: choose finish, size and customize, then add to bag">Continue <b>${money(product.price)}</b></button>
             </div>
           </div>
           ${feedRailMarkup(product)}
@@ -1944,13 +1943,6 @@
 
       if (e.target.closest("[data-feed-jump]")) {
         scrollFeedToList();
-        return;
-      }
-
-      const feedAdd = e.target.closest("[data-feed-add]");
-      if (feedAdd) {
-        const p = BY_SLUG.get(feedAdd.dataset.feedAdd);
-        if (p) addToBag(p.slug, { finish: p.finish, size: p.standardSize, qty: 1, openCart: false });
         return;
       }
 

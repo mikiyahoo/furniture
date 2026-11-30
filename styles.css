@@ -1587,17 +1587,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     font-weight: 400;
   }
   .feed-add:active { background: var(--accent-deep); }
-  .feed-details {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(248, 250, 253, 0.16);
-    backdrop-filter: blur(10px);
-    color: var(--cream);
-  }
-  .feed-details .icon { width: 19px; height: 19px; }
 
   .feed-rail {
     flex: none;
