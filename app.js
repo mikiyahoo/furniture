@@ -297,7 +297,6 @@
   let saved = new Set(store.get("porte.saved.v1", []));
   let liked = new Set(store.get("porte.liked.v1", []));
   let cart = store.get("porte.cart.v2", []).filter((item) => BY_SLUG.has(item.slug));
-  let feedObserver = null;
   let currentDrawer = null;
 
   const els = {
@@ -1008,7 +1007,6 @@
      Mobile home — two full-screen hero slides, then the product list
      ---------------------------------------------------------------------- */
 
-  const HERO_SLUG = "vela";
 
   function feedProducts() {
     return filteredProducts({
@@ -1054,11 +1052,11 @@
         <div class="feed-content">
           <div class="feed-info">
             <h1 class="feed-name feed-name--hero">Doors,<br>made simple.</h1>
+            <p class="feed-hero-copy">Solid timber, brass and glass. Made to measure.</p>
             <div class="feed-actions">
               <button class="feed-add" data-feed-jump>Shop all doors <b><svg class="icon"><use href="#i-chevron"/></svg></b></button>
             </div>
           </div>
-          ${feedRailMarkup(product)}
         </div>
       </article>`;
   }
@@ -1085,22 +1083,9 @@
       </article>`;
   }
 
+  // Home opens with one simple intro slide; the swipe-through product slides live in Play.
   function renderFeedHeroes() {
-    const featured = BY_SLUG.get(HERO_SLUG) || PRODUCTS[1];
-    els.feedHeroes.innerHTML = introHeroMarkup() + productHeroMarkup(featured);
-
-    if (feedObserver) feedObserver.disconnect();
-    feedObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting || entry.intersectionRatio < 0.6) return;
-          $$(".feed-item", els.feedHeroes).forEach((item) => item.classList.remove("is-active", "feed-active"));
-          entry.target.classList.add("is-active", "feed-active");
-        });
-      },
-      { root: els.feedScroller, threshold: [0.65] }
-    );
-    $$(".feed-item", els.feedHeroes).forEach((item) => feedObserver.observe(item));
+    els.feedHeroes.innerHTML = introHeroMarkup();
     requestAnimationFrame(activateFirstFeedItem);
   }
 

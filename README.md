@@ -24,7 +24,7 @@ Then open <http://127.0.0.1:8080>.
 
 **Mobile**
 - Top bar: wordmark, Search and Account; bottom bar: Home, a raised **Play** button, Bag (Saved doors live under Account)
-- Home: two full-screen hero slides (intro + featured door) that snap, then a compact two-column list of all doors with sticky category chips, a filter button and sort
+- Home: a simple full-screen "Doors, made simple." intro, then all doors with category tabs, filter and sort, then a "Make it yours." customize card
 - Play: TikTok-style full-screen feed of every door, one per swipe, with category chips and a counter
 - Right-hand action rail on Play slides: **Contact, Save, Customize, Share** (Customize opens one sheet: customize this door + filters)
 - Filter bottom sheet for door type and finish, with a live result count
