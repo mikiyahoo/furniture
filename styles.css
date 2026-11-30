@@ -1116,6 +1116,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .filter-sheet__head { display: flex; align-items: center; justify-content: space-between; }
 .filter-sheet__head h2 { font-family: var(--display); font-weight: 400; font-size: 28px; }
 .filter-sheet__body { display: grid; gap: 22px; margin-top: 18px; }
+
+/* "Customize this door" card at the top of the merged sheet */
+.filter-customize {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 18px 8px 8px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--cream);
+  text-align: left;
+  box-shadow: 0 12px 26px -14px rgba(31, 95, 209, 0.8);
+}
+.filter-customize img { width: 56px; height: 56px; border-radius: var(--r-sm); object-fit: cover; object-position: 50% 40%; flex: none; }
+.filter-customize span { flex: 1; display: grid; gap: 1px; }
+.filter-customize b { font-family: var(--sans); font-weight: 400; font-size: 16px; }
+.filter-customize small { font-family: var(--sans); font-size: 13px; color: rgba(248, 250, 253, 0.75); }
+.filter-customize .icon { width: 20px; height: 20px; }
 .filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter-option {
   display: inline-flex;
@@ -1599,6 +1618,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     stroke-width: 1.7;
   }
   .feed-rail-btn:active .icon { background: rgba(248, 250, 253, 0.28); }
+  .feed-rail-btn.is-saved .icon { background: var(--cream); color: var(--accent); fill: currentColor; }
   .feed-rail-btn small { font-family: var(--sans); font-size: 11px; color: rgba(248, 250, 253, 0.85); }
   .rail-dot {
     position: absolute;
@@ -1668,7 +1688,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     height: 66px;
     padding: 6px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border-radius: 24px;
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(18px);
@@ -1857,6 +1877,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     color: var(--accent);
   }
   .m-you-menu__chev { width: 17px; height: 17px; color: var(--muted-2); }
+  .m-you-menu__count {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: var(--pill);
+    background: var(--accent);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 24px;
+    text-align: center;
+  }
 
   /* overlays become sheets */
   .overlay { padding: 0; align-items: flex-end; }

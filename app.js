@@ -1029,14 +1029,14 @@
               <svg class="icon"><use href="#i-mail"/></svg>
               <small>Contact</small>
             </button>
-            <button class="feed-rail-btn" data-open-filter aria-label="Filter doors">
-              <svg class="icon"><use href="#i-filter"/></svg>
-              <small>Filter</small>
-              <span class="rail-dot" data-filter-dot${feedFiltersActive() ? "" : " hidden"}></span>
+            <button class="feed-rail-btn${saved.has(product.slug) ? " is-saved" : ""}" data-wish="${product.slug}" aria-pressed="${saved.has(product.slug)}" aria-label="Save ${esc(product.name)}">
+              <svg class="icon"><use href="#i-heart"/></svg>
+              <small>Save</small>
             </button>
-            <button class="feed-rail-btn" data-customize="${product.slug}" aria-label="Customize ${esc(product.name)}">
+            <button class="feed-rail-btn" data-open-filter="${product.slug}" aria-label="Customize or filter">
               <svg class="icon"><use href="#i-settings"/></svg>
               <small>Customize</small>
+              <span class="rail-dot" data-filter-dot${feedFiltersActive() ? "" : " hidden"}></span>
             </button>
             <button class="feed-rail-btn" data-share="${product.slug}" aria-label="Share ${esc(product.name)}">
               <svg class="icon"><use href="#i-share"/></svg>
@@ -1210,11 +1210,22 @@
     $("#filterCount").textContent = String(countFeedMatches(pendingFilter.type, pendingFilter.finish));
   }
 
-  function openFilterSheet() {
+  function openFilterSheet(slug = "") {
     closeEverything();
     pendingFilter.type = state.feedType;
     pendingFilter.finish = state.feedFinish;
     renderFilterSheet();
+
+    // Opened from a slide: the sheet leads with "Customize this door"
+    const product = BY_SLUG.get(slug);
+    const card = $("[data-filter-customize]");
+    card.hidden = !product;
+    if (product) {
+      card.dataset.filterCustomize = product.slug;
+      $("[data-filter-customize-name]", card).textContent = `Customize ${product.name}`;
+      $("img", card).src = `assets/doors/${product.slug}.svg`;
+    }
+    $("#filterTitle").textContent = product ? "Customize" : "Filter";
     els.filterOverlay.hidden = false;
     document.body.classList.add("is-locked");
   }
@@ -1872,7 +1883,15 @@
       const filterBtn = e.target.closest("[data-open-filter]");
       if (filterBtn) {
         e.preventDefault();
-        openFilterSheet();
+        openFilterSheet(filterBtn.dataset.openFilter);
+        return;
+      }
+
+      const filterCustomize = e.target.closest("[data-filter-customize]");
+      if (filterCustomize) {
+        e.preventDefault();
+        closeFilterSheet();
+        openCustomize(filterCustomize.dataset.filterCustomize);
         return;
       }
 
