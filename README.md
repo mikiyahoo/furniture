@@ -23,10 +23,10 @@ Then open <http://127.0.0.1:8080>.
 - Saved drawer, cart drawer, finish-sample request, consultation form, contact form, newsletter success
 
 **Mobile**
-- Top bar: wordmark, Search and Account; bottom bar: Home, Saved, a raised **Play** button, Customize, Bag
+- Top bar: wordmark, Search and Account; bottom bar: Home, Saved, a raised **Play** button, Bag
 - Home: two full-screen hero slides (intro + featured door) that snap, then a compact two-column list of all doors with sticky category chips, a filter button and sort
 - Play: TikTok-style full-screen feed of every door, one per swipe, with category chips and a counter
-- Right-hand action rail on the hero and Play slides: **Contact, Search, Filter, Customize, Share**
+- Right-hand action rail on the hero and Play slides: **Contact, Filter, Customize, Share**
 - Filter bottom sheet for door type and finish, with a live result count
 - Saved, bag, checkout and account views
 - Bottom-sheet product details with a fixed purchase bar and a direct customize link

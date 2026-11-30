@@ -1029,10 +1029,6 @@
               <svg class="icon"><use href="#i-mail"/></svg>
               <small>Contact</small>
             </button>
-            <button class="feed-rail-btn" data-open-search aria-label="Search doors">
-              <svg class="icon"><use href="#i-search"/></svg>
-              <small>Search</small>
-            </button>
             <button class="feed-rail-btn" data-open-filter aria-label="Filter doors">
               <svg class="icon"><use href="#i-filter"/></svg>
               <small>Filter</small>
