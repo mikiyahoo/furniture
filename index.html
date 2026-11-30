@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PORTE — Doors, made to be lived with</title>
+<meta name="description" content="PORTE is a collection of considered doors in solid oak, hand-finished brass and reeded glass. Made to order, made to be touched every day.">
+<meta name="theme-color" content="#EDF3FC" media="(min-width: 861px)">
+<meta name="theme-color" content="#0A1B33" media="(max-width: 860px)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A1B33'/%3E%3Cpath d='M20 48V28a12 12 0 0 1 24 0v20' fill='none' stroke='%231F5FD1' stroke-width='2.5'/%3E%3Cpath d='M32 48V20' stroke='%23F8FAFD' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/doors/arco.svg" as="image" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.4-4.6-7.4-9.5a4.3 4.3 0 0 1 7.4-3 4.3 4.3 0 0 1 7.4 3c0 4.9-7.4 9.5-7.4 9.5Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-.9 11.2a1.5 1.5 0 0 1-1.5 1.3H7.9a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.4 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.6l5.9-.9Z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 11.4a7.6 7.6 0 0 1-8 7.5 8.7 8.7 0 0 1-2.8-.4L4 20l1.3-4a7.2 7.2 0 0 1-.8-3.4 7.6 7.6 0 0 1 8-7.5 7.6 7.6 0 0 1 7.5 6.3Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18.5 14v4.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5V7a1.5 1.5 0 0 1 1.5-1.5H10"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 10.5 8-6.5 8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9h16l-1.2 11H5.2Z"/><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"/><path d="M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 4.5h11v16L12 16.8 6.5 20.5Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c.7-4 3.4-6 7-6s6.3 2 7 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h10.5v10H3zM13.5 10h4l3 3v3.5h-7z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20Z"/><path d="m8 12 2 2m2-6 2 2m2-6 2 2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 12 8 5 20 4c.5 9-5 15-12 15Z"/><path d="M4 21c2-6 6-9 11-12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.6"/><circle cx="15" cy="16" r="2.6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.9-10.9a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8Z"/><path d="m13.8 6.2 4 4"/></symbol>
+</svg>
+
+<!-- =========================== DESKTOP / TABLET =========================== -->
+<div class="site" id="site">
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a class="brand" href="#top" aria-label="PORTE home">
+        <svg class="brand__mark" viewBox="0 0 34 44" fill="none" aria-hidden="true">
+          <path d="M3 41V17a14 14 0 0 1 28 0v24" stroke="currentColor" stroke-width="2"/>
+          <path d="M17 41V3M3 41h28" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="brand__word">PORTE</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#collection" class="nav__link nav__link--active">Doors</a>
+        <a href="#materials" class="nav__link">Finishes</a>
+        <button class="nav__link" data-customize>Customize</button>
+        <button class="nav__link" data-contact>Contact</button>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" data-open-search aria-label="Search the collection">
+          <svg class="icon"><use href="#i-search"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--wish" data-open-saved aria-label="Saved doors">
+          <svg class="icon"><use href="#i-heart"/></svg>
+          <span class="badge" data-saved-count hidden>0</span>
+        </button>
+        <button class="bag-btn" data-open-cart aria-label="Open bag">
+          <svg class="icon"><use href="#i-bag"/></svg>
+          <span class="bag-btn__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <h1 class="hero__title" id="hero-title">Doors, made<br><em>simple.</em></h1>
+        <p class="hero__copy">Solid timber, brass and glass. Made to measure.</p>
+        <div class="hero__actions">
+          <a href="#collection" class="btn btn--ink">Shop doors <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <button class="btn btn--soft" data-customize>Customize</button>
+        </div>
+      </div>
+      <figure class="hero__figure">
+        <img src="assets/doors/arco.svg" alt="Arco arched double door in natural oak with reeded glass" width="1080" height="1920">
+        <button class="hero__pill" data-quickview="arco">
+          <span><b>Arco</b><small>From Br 372,000</small></span>
+          <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+        </button>
+      </figure>
+    </section>
+
+    <!-- FINISHES -->
+    <section class="materials" id="materials" aria-label="Finishes">
+      <div class="materials__track" tabindex="0" aria-label="Finishes, scroll horizontally">
+        <button class="material" data-filter-finish="Oak"><span class="material__swatch" style="--swatch:#c9a36a;--swatch2:#a97b47"></span><span class="material__name">Oak</span></button>
+        <button class="material" data-filter-finish="Walnut"><span class="material__swatch" style="--swatch:#7a5238;--swatch2:#4a3123"></span><span class="material__name">Walnut</span></button>
+        <button class="material" data-filter-finish="Blackened"><span class="material__swatch" style="--swatch:#3a342d;--swatch2:#1c1a18"></span><span class="material__name">Blackened</span></button>
+        <button class="material" data-filter-finish="Bone"><span class="material__swatch" style="--swatch:#eee5d6;--swatch2:#cfc2ae"></span><span class="material__name">Bone</span></button>
+        <button class="material" data-filter-finish="Clay"><span class="material__swatch" style="--swatch:#c67b5c;--swatch2:#a75439"></span><span class="material__name">Clay</span></button>
+        <button class="material" data-filter-finish="Bronze"><span class="material__swatch" style="--swatch:#a98a5e;--swatch2:#5d4930"></span><span class="material__name">Bronze</span></button>
+        <button class="material" data-filter-finish="Ash"><span class="material__swatch" style="--swatch:#e0cda9;--swatch2:#c2a77f"></span><span class="material__name">Ash</span></button>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="catalog" id="collection" aria-labelledby="catalog-title">
+      <div class="catalog__intro">
+        <h2 class="section-title" id="catalog-title">All doors</h2>
+        <span class="catalog__count"><span data-result-count>08</span> designs</span>
+      </div>
+
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar__inner">
+          <div class="filters" role="group" aria-label="Filter doors by type">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="Interior">Interior</button>
+            <button class="chip" data-filter="Entry">Entry</button>
+            <button class="chip" data-filter="Pivot">Pivot</button>
+            <button class="chip" data-filter="Sliding">Sliding</button>
+          </div>
+          <div class="toolbar__tools">
+            <label class="catalog-search">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input type="search" id="catalogSearch" placeholder="Search" aria-label="Search the collection">
+              <button type="button" class="catalog-search__clear" data-clear-catalog hidden aria-label="Clear search"><svg class="icon"><use href="#i-close"/></svg></button>
+            </label>
+            <div class="sort" data-sort-wrap>
+              <button class="sort__toggle" aria-haspopup="listbox" aria-expanded="false" id="sortToggle">
+                <span data-sort-label>Featured</span><svg class="icon"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="sort__menu" role="listbox" aria-labelledby="sortToggle">
+                <button role="option" aria-selected="true" data-sort="featured">Featured</button>
+                <button role="option" aria-selected="false" data-sort="price-asc">Price: low to high</button>
+                <button role="option" aria-selected="false" data-sort="price-desc">Price: high to low</button>
+                <button role="option" aria-selected="false" data-sort="reviews">Most loved</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="active-filters" data-active-filters hidden></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" data-empty hidden>
+        <h3>No matches</h3>
+        <button class="btn btn--ink" data-reset-filters>Clear filters</button>
+      </div>
+    </section>
+
+    <!-- CUSTOMIZE -->
+    <section class="bespoke" id="craft">
+      <div class="bespoke__media">
+        <img src="assets/doors/vela.svg" alt="Vela pivot door in patinated bronze and fluted glass" loading="lazy" width="1080" height="1920">
+      </div>
+      <div class="bespoke__content">
+        <h2>Make it <em>yours.</em></h2>
+        <p class="bespoke__copy">Pick the finish, handle and details.</p>
+        <div class="bespoke__actions">
+          <button class="btn btn--cream" data-customize>Customize a door <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--ghost-light" data-samples>Free samples</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="studio">
+      <form class="newsletter__form" data-newsletter novalidate>
+        <h2 class="newsletter__title">Get new doors first.</h2>
+        <div class="newsletter__field">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input id="newsletterEmail" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+          <button type="submit" aria-label="Subscribe"><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="form-success" data-newsletter-success hidden><svg class="icon"><use href="#i-check"/></svg>You're on the list.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__word">PORTE</span>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#collection">Doors</a>
+      <button data-customize>Customize</button>
+      <button data-samples>Samples</button>
+      <button data-consult>Book a visit</button>
+      <button data-contact>Contact</button>
+    </nav>
+    <span class="footer__copy">© 2026 PORTE</span>
+  </footer>
+</div>
+
+<!-- =========================== MOBILE APP =========================== -->
+<div class="m-app" id="mobileApp" data-view="feed">
+  <div class="m-feed-head" id="mFeedHead">
+    <a class="m-wordmark" href="#" data-m-view="feed" aria-label="PORTE home">PORTE<span class="m-wordmark__dot">.</span></a>
+    <div class="m-feed-head__actions">
+      <button class="m-icon-btn" data-open-search aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      <button class="m-icon-btn" data-m-view="you" aria-label="Account"><svg class="icon"><use href="#i-user"/></svg></button>
+    </div>
+  </div>
+
+  <main class="m-views">
+    <section class="m-view m-view--feed is-active" data-view-panel="feed" aria-label="Home">
+      <div class="feed-scroller" id="feedScroller">
+        <div id="feedHeroes"></div>
+
+        <section class="feed-list" id="feedList" aria-labelledby="feedListTitle">
+          <div class="feed-list__head">
+            <div class="feed-list__title">
+              <h2 id="feedListTitle">All doors <span data-feed-count>8</span></h2>
+              <select class="feed-sort" data-feed-sort aria-label="Sort doors">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="reviews">Most loved</option>
+              </select>
+            </div>
+            <div class="feed-list__chips">
+              <div class="m-chips" id="mFeedChips" role="group" aria-label="Filter doors">
+                <button class="m-chip is-active" data-filter="all">All</button>
+                <button class="m-chip" data-filter="Interior">Interior</button>
+                <button class="m-chip" data-filter="Entry">Entry</button>
+                <button class="m-chip" data-filter="Pivot">Pivot</button>
+                <button class="m-chip" data-filter="Sliding">Sliding</button>
+              </div>
+              <button class="m-filter-btn" data-open-filter aria-label="More filters"><svg class="icon"><use href="#i-filter"/></svg><span class="rail-dot" data-filter-dot hidden></span></button>
+            </div>
+          </div>
+          <div class="m-grid" id="feedGrid"></div>
+          <div class="m-empty" data-feed-empty hidden>
+            <h3>No matches</h3>
+            <button class="btn btn--soft" data-feed-reset>Show all doors</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="m-view m-view--play" data-view-panel="play" aria-label="Play all doors" hidden>
+      <div class="play-head">
+        <div class="play-chips" id="mPlayChips" role="group" aria-label="Filter doors">
+          <button class="m-chip is-active" data-filter="all">All</button>
+          <button class="m-chip" data-filter="Interior">Interior</button>
+          <button class="m-chip" data-filter="Entry">Entry</button>
+          <button class="m-chip" data-filter="Pivot">Pivot</button>
+          <button class="m-chip" data-filter="Sliding">Sliding</button>
+        </div>
+        <span class="play-index"><b data-play-index>01</b> / <span data-play-total>08</span></span>
+      </div>
+      <div class="feed-scroller play-scroller" id="playScroller"></div>
+      <div class="play-empty" data-play-empty hidden>
+        <p>No matches</p>
+        <button class="btn btn--cream" data-feed-reset>Show all doors</button>
+      </div>
+    </section>
+
+    <section class="m-view m-view--saved" data-view-panel="saved" aria-label="Saved doors" hidden>
+      <header class="m-page-head">
+        <div class="m-page-head__row">
+          <h1>Saved</h1>
+          <span class="m-count-pill"><b data-m-saved-count>0</b> <span data-m-saved-label>doors</span></span>
+        </div>
+      </header>
+      <div class="m-shop-body">
+        <div class="m-grid" id="mSavedGrid"></div>
+        <div class="m-empty" data-m-saved-empty>
+          <svg class="m-empty__icon"><use href="#i-heart"/></svg>
+          <h3>Nothing saved yet</h3>
+          <button class="btn btn--ink" data-m-view="feed">Browse doors</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-view m-view--bag" data-view-panel="bag" aria-label="Your bag" hidden>
+      <header class="m-page-head">
+        <div class="m-page-head__row">
+          <h1>Bag</h1>
+          <span class="m-count-pill"><b data-m-bag-count>0</b> <span data-m-bag-label>items</span></span>
+        </div>
+      </header>
+      <div class="m-shop-body">
+        <div class="m-bag-list" id="mBagList"></div>
+        <div class="m-empty" data-m-bag-empty>
+          <svg class="m-empty__icon"><use href="#i-bag"/></svg>
+          <h3>Your bag is empty</h3>
+          <button class="btn btn--ink" data-m-view="feed">Browse doors</button>
+        </div>
+        <div class="m-bag-summary" data-m-bag-summary hidden>
+          <div class="m-bag-line"><span>Subtotal</span><b data-m-subtotal>Br 0</b></div>
+          <button class="btn btn--ink btn--full" data-checkout>Checkout <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-view m-view--you" data-view-panel="you" aria-label="Your account" hidden>
+      <header class="m-page-head">
+        <div class="m-page-head__row"><h1>Account</h1></div>
+      </header>
+      <div class="m-you-body">
+        <nav class="m-you-menu" aria-label="Account links">
+          <button data-customize><svg class="icon"><use href="#i-settings"/></svg><span>Customize a door</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
+          <button data-contact><svg class="icon"><use href="#i-mail"/></svg><span>Contact us</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
+          <button data-consult><svg class="icon"><use href="#i-eye"/></svg><span>Book a visit</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
+          <button data-samples><svg class="icon"><use href="#i-leaf"/></svg><span>Free samples</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <nav class="m-tabbar" aria-label="Mobile navigation">
+    <button class="m-tab is-active" data-m-view="feed" aria-label="Home"><svg class="icon"><use href="#i-home"/></svg><span>Home</span></button>
+    <button class="m-tab" data-m-view="saved" aria-label="Saved"><svg class="icon"><use href="#i-save"/></svg><span>Saved</span><span class="m-tab__badge" data-saved-count hidden>0</span></button>
+    <button class="m-tab m-tab--play" data-m-view="play" aria-label="Play all doors"><svg class="icon"><use href="#i-play"/></svg><span>Play</span></button>
+    <button class="m-tab" data-customize aria-label="Customize a door"><svg class="icon"><use href="#i-settings"/></svg><span>Customize</span></button>
+    <button class="m-tab" data-m-view="bag" aria-label="Bag"><svg class="icon"><use href="#i-bag"/></svg><span>Bag</span><span class="m-tab__badge" data-cart-count hidden>0</span></button>
+  </nav>
+</div>
+
+<!-- =========================== OVERLAYS =========================== -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-panel__head">
+      <h2 class="search-panel__title" id="searchTitle">Search</h2>
+      <button class="icon-btn" data-close-search aria-label="Close search"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="search-panel__field">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input type="search" id="globalSearch" placeholder="Search doors" aria-labelledby="searchTitle" autocomplete="off">
+    </div>
+    <div class="search-panel__popular">
+      <button data-search-term="oak">Oak</button>
+      <button data-search-term="pivot">Pivot</button>
+      <button data-search-term="glass">Glass</button>
+      <button data-search-term="entry">Entry</button>
+      <button data-search-term="brass">Brass</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <p class="search-panel__empty" data-search-empty hidden>No matches</p>
+  </div>
+</div>
+
+<div class="overlay" id="quickOverlay" hidden>
+  <div class="quick" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+    <button class="quick__close" data-close-quick aria-label="Close product view"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="quick__media">
+      <img id="quickImage" src="assets/doors/arco.svg" alt="" width="1080" height="1920">
+      <div class="quick__media-tag" id="quickTag">New</div>
+    </div>
+    <div class="quick__body">
+      <div class="quick__top">
+        <h2 id="quickTitle">Arco</h2>
+        <div class="quick__price-row">
+          <span class="quick__price" id="quickPrice">Br 372,000</span>
+          <span class="quick__rating"><svg class="icon"><use href="#i-star"/></svg><b id="quickRating">4.9</b> (<span id="quickReviews">128</span>)</span>
+        </div>
+        <p class="quick__desc" id="quickDesc"></p>
+        <button class="quick__customize-link" data-quick-customize>
+          <span><b>Customize</b><small>Finish, handle, extras</small></span>
+          <svg class="icon"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+      <div class="quick__option">
+        <div class="quick__option-head"><span>Finish</span><b id="quickFinishName">Natural Oak</b></div>
+        <div class="swatch-row" id="quickSwatches"></div>
+      </div>
+      <div class="quick__option">
+        <div class="quick__option-head"><span>Size</span><b id="quickSizeName">900 × 2100 mm</b></div>
+        <div class="size-row" id="quickSizes">
+          <button class="size-btn is-active" data-size="Standard — 900 × 2100 mm">Standard</button>
+          <button class="size-btn" data-size="Made to measure">Made to measure</button>
+        </div>
+      </div>
+      <div class="quick__buy">
+        <div class="qty" aria-label="Quantity">
+          <button data-qty="-1" aria-label="Decrease quantity"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <span id="quickQty">1</span>
+          <button data-qty="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button>
+        </div>
+        <button class="btn btn--ink quick__add" data-quick-add>Add to bag <span id="quickAddPrice" hidden>Br 372,000</span></button>
+        <button class="quick__save" data-quick-save aria-label="Save this door"><svg class="icon"><use href="#i-heart"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="cartDrawer" aria-labelledby="cartTitle" hidden>
+  <div class="drawer__head">
+    <h2 id="cartTitle">Bag <span data-cart-drawer-count>(0)</span></h2>
+    <button class="icon-btn" data-close-cart aria-label="Close bag"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body" id="cartBody"></div>
+  <div class="drawer__foot" data-cart-foot hidden>
+    <div class="drawer__line"><span>Subtotal</span><b data-subtotal>Br 0</b></div>
+    <button class="btn btn--ink btn--full" data-checkout>Checkout <svg class="icon"><use href="#i-arrow"/></svg></button>
+  </div>
+</aside>
+
+<aside class="drawer" id="savedDrawer" aria-labelledby="savedTitle" hidden>
+  <div class="drawer__head">
+    <h2 id="savedTitle">Saved <span data-saved-drawer-count>(0)</span></h2>
+    <button class="icon-btn" data-close-saved aria-label="Close saved"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body" id="savedBody"></div>
+</aside>
+
+<div class="overlay" id="consultOverlay" hidden>
+  <div class="consult consult--single" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+    <button class="consult__close" data-close-consult aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <form class="consult__form" data-consult-form novalidate>
+      <h3 id="consultTitle">Book a visit</h3>
+      <div class="field"><label for="consultName">Name</label><input id="consultName" name="name" type="text" required></div>
+      <div class="field"><label for="consultEmail">Email</label><input id="consultEmail" name="email" type="email" required></div>
+      <div class="field-row">
+        <div class="field"><label for="consultCity">City</label><input id="consultCity" name="city" type="text" required></div>
+        <div class="field"><label for="consultDate">Preferred week</label><input id="consultDate" name="date" type="text" required></div>
+      </div>
+      <div class="field"><label for="consultNote">Notes <span>(optional)</span></label><textarea id="consultNote" name="note" rows="3"></textarea></div>
+      <button class="btn btn--ink btn--full" type="submit">Request visit</button>
+      <p class="form-success" data-consult-success hidden><svg class="icon"><use href="#i-check"/></svg>Request received.</p>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="filterOverlay" hidden>
+  <div class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
+    <div class="filter-sheet__head">
+      <h2 id="filterTitle">Filter</h2>
+      <button class="icon-btn" data-close-filter aria-label="Close filters"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="filter-sheet__body">
+      <div class="filter-section">
+        <div class="filter-section__head"><span>Type</span><b data-filter-type-label>All</b></div>
+        <div class="filter-options" id="filterTypes"></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-section__head"><span>Finish</span><b data-filter-finish-label>All finishes</b></div>
+        <div class="filter-options filter-options--finish" id="filterFinishes"></div>
+      </div>
+    </div>
+    <div class="filter-sheet__foot">
+      <button class="btn btn--soft" data-clear-feed-filters>Clear</button>
+      <button class="btn btn--ink" data-apply-feed-filters><span>Show <b id="filterCount">8</b></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="contactOverlay" hidden>
+  <div class="consult consult--single contact-panel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button class="consult__close" data-close-contact aria-label="Close contact form"><svg class="icon"><use href="#i-close"/></svg></button>
+    <form class="consult__form" data-contact-form novalidate>
+      <h3 id="contactTitle">Contact us</h3>
+      <div class="contact-quick">
+        <a href="mailto:hello@porte.studio"><svg class="icon"><use href="#i-mail"/></svg>hello@porte.studio</a>
+        <a href="tel:+4533124008"><svg class="icon"><use href="#i-arrow-up-right"/></svg>+45 33 12 40 08</a>
+      </div>
+      <div class="field"><label for="contactName">Name</label><input id="contactName" name="name" type="text" required></div>
+      <div class="field"><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" required></div>
+      <div class="field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="4" required></textarea></div>
+      <button class="btn btn--ink btn--full" type="submit">Send</button>
+      <p class="form-success" data-contact-success hidden><svg class="icon"><use href="#i-check"/></svg>Message sent.</p>
+    </form>
+  </div>
+</div>
+
+<div class="overlay customize-overlay" id="customizeOverlay" hidden>
+  <div class="customizer" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
+    <button class="customizer__close" data-close-customize aria-label="Close customizer"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="customizer__visual">
+      <div class="customizer__stage" id="customizerStage"></div>
+    </div>
+    <div class="customizer__panel">
+      <h2 id="customizeTitle">Customize</h2>
+
+      <div class="customizer__group">
+        <div class="customizer__group-head"><span>Style</span><b id="customizerStyleLabel">Arco</b></div>
+        <div class="customizer__models" id="customizerModels"></div>
+      </div>
+      <div class="customizer__group">
+        <div class="customizer__group-head"><span>Color</span><b id="customizerFinishLabel">Natural Oak</b></div>
+        <div class="customizer__finishes" id="customizerFinishes"></div>
+      </div>
+      <div class="customizer__group">
+        <div class="customizer__group-head"><span>Handle</span><b id="customizerHandleLabel">Bar</b></div>
+        <div class="customizer__handles" id="customizerHandles"></div>
+      </div>
+      <div class="customizer__group">
+        <div class="customizer__group-head"><span>Extras</span><b id="customizerDetailLabel">None</b></div>
+        <div class="customizer__details" id="customizerDetails"></div>
+      </div>
+      <div class="customizer__group">
+        <div class="customizer__group-head"><span>Size</span><b id="customizerSizeLabel">Standard</b></div>
+        <div class="size-row" id="customizerSizes">
+          <button class="size-btn is-active" data-custom-size="standard">Standard</button>
+          <button class="size-btn" data-custom-size="measure">Made to measure</button>
+        </div>
+      </div>
+
+      <div class="customizer__foot">
+        <b class="customizer__total" id="customizerPrice">Br 372,000</b>
+        <button class="btn btn--ink" data-custom-add>Add to bag <span id="customizerAddPrice" hidden>Br 372,000</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="samples-pop" id="samplesPop" hidden>
+  <div class="samples-pop__inner">
+    <h3>Free samples <small>Pick up to five</small></h3>
+    <div class="samples-pop__chips">
+      <button class="sample-chip is-active" data-sample="Natural Oak"><span style="--s:#c9a36a"></span>Oak</button>
+      <button class="sample-chip" data-sample="Smoked Walnut"><span style="--s:#7a5238"></span>Walnut</button>
+      <button class="sample-chip" data-sample="Blackened Oak"><span style="--s:#3a342d"></span>Blackened</button>
+      <button class="sample-chip" data-sample="Bone Lacquer"><span style="--s:#eee5d6"></span>Bone</button>
+      <button class="sample-chip" data-sample="Terra Clay"><span style="--s:#c67b5c"></span>Clay</button>
+      <button class="sample-chip" data-sample="Patinated Bronze"><span style="--s:#a98a5e"></span>Bronze</button>
+      <button class="sample-chip" data-sample="Pale Ash"><span style="--s:#e0cda9"></span>Ash</button>
+    </div>
+    <div class="samples-pop__foot">
+      <button class="btn btn--soft" data-close-samples>Not now</button>
+      <button class="btn btn--ink" data-samples-submit>Request</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

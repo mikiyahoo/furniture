@@ -1,0 +1,9 @@
+# Only the static site is deployed: index.html, styles.css, app.js, assets/
+.tmp
+.claude
+preview
+scripts
+README.md
+.gitignore
+.env*
+.vercel

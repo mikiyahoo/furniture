@@ -1,0 +1,11 @@
+# local working files
+.tmp/
+.claude/
+
+# Vercel link + pulled env (contains a short-lived token)
+.vercel
+.env*
+
+# OS clutter
+.DS_Store
+Thumbs.db
