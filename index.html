@@ -480,9 +480,11 @@
         <a href="mailto:hello@porte.studio" title="hello@porte.studio"><svg class="icon"><use href="#i-mail"/></svg><span>Email</span></a>
         <a href="https://t.me/porte_studio" target="_blank" rel="noopener" title="@porte_studio on Telegram"><svg class="icon"><use href="#i-telegram"/></svg><span>Telegram</span></a>
       </div>
-      <div class="field"><label for="contactName">Name</label><input id="contactName" name="name" type="text" required></div>
-      <div class="field"><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" required></div>
-      <div class="field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="4" required></textarea></div>
+      <div class="contact-fields">
+        <div class="field"><label class="sr-only" for="contactName">Name</label><input id="contactName" name="name" type="text" placeholder="Name" autocomplete="name" required></div>
+        <div class="field"><label class="sr-only" for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" placeholder="Email" autocomplete="email" required></div>
+        <div class="field contact-fields__message"><label class="sr-only" for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="3" placeholder="Message" required></textarea></div>
+      </div>
       <button class="btn btn--ink btn--full" type="submit">Send</button>
       <p class="form-success" data-contact-success hidden><svg class="icon"><use href="#i-check"/></svg>Message sent.</p>
     </form>
