@@ -1080,7 +1080,7 @@
               <span><svg class="icon"><use href="#i-star"/></svg>${product.rating.toFixed(1)}</span>
             </div>
             <div class="feed-actions">
-              <button class="feed-add" data-feed-add="${product.slug}">Add to bag <b>${money(product.price)}</b></button>
+              <button class="feed-add" data-feed-add="${product.slug}" aria-label="Add ${esc(product.name)} to bag">Add <b>${money(product.price)}</b></button>
               <button class="feed-details" data-quickview="${product.slug}" aria-label="View ${esc(product.name)} details"><svg class="icon"><use href="#i-arrow-up-right"/></svg></button>
             </div>
           </div>
