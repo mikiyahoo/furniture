@@ -147,10 +147,7 @@ a.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .o-prod em { font-style: normal; color: var(--muted); font-weight: 400; }
 .o-thumb { display: block; flex: none; width: 36px; height: 48px; border-radius: 9px; overflow: hidden; background: var(--paper-2); }
 .o-thumb { position: relative; }
-.o-thumb svg, .o-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 45%; }
-.o-thumb__dot { position: absolute; right: 3px; bottom: 3px; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 0 0 2px #fff; }
-.o-thumb--lg .o-thumb__dot, .o-thumb--xl .o-thumb__dot { width: 16px; height: 16px; right: 6px; bottom: 6px; }
-.o-thumb--lg { width: 54px; height: 72px; border-radius: 12px; }
+.o-thumb .door-photo { border-radius: inherit; }
 .o-thumb--xl { width: 100%; height: 100%; border-radius: 0; }
 .type-chip { display: inline-block; padding: 0 7px; border-radius: 6px; background: var(--paper-2); color: var(--ink-2); font-size: 11px; line-height: 18px; vertical-align: 1px; }
 .type-chip.is-custom { background: var(--violet-bg); color: var(--violet); }
@@ -205,14 +202,6 @@ a.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .spec { display: grid; grid-template-columns: 180px 1fr; gap: 18px; padding: 6px 20px 16px; }
 .spec__img { border-radius: 14px; overflow: hidden; background: var(--paper-2); align-self: start; }
 .spec__img { position: relative; aspect-ratio: 3 / 4; }
-.spec__img svg { width: 100%; height: 100%; display: block; }
-.spec__photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
-.spec__config { position: absolute; inset: 0; display: none; }
-.spec__img[data-view="config"] .spec__photo { display: none; }
-.spec__img[data-view="config"] .spec__config { display: block; }
-.spec__switch { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 2px; padding: 3px; border-radius: var(--pill); background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 12px -8px rgba(10, 27, 51, 0.5); }
-.spec__switch button { flex: 1; height: 26px; border-radius: var(--pill); font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
-.spec__switch button.is-active { background: var(--ink); color: #fff; }
 .spec__kv .kv { border-bottom: 1px dashed rgba(10, 27, 51, 0.08); }
 .spec__kv .kv:last-child { border: 0; }
 .kv { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; font-family: var(--sans); font-size: 13.5px; }
@@ -230,7 +219,7 @@ a.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .designs { display: grid; gap: 10px; }
 .design { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; padding: 10px; border-radius: 14px; background: var(--paper); }
 .design__img { position: relative; border-radius: 10px; overflow: hidden; background: #fff; }
-.design__img svg { width: 100%; display: block; }
+.design__img { aspect-ratio: 3 / 4; }
 .design__v { position: absolute; left: 6px; top: 6px; padding: 1px 7px; border-radius: 6px; background: rgba(10, 27, 51, 0.8); color: #fff; font-family: var(--sans); font-size: 11px; }
 .design__txt { display: grid; gap: 6px; justify-items: start; font-family: var(--sans); }
 .design__txt small { color: var(--muted); font-size: 12.5px; }
@@ -318,7 +307,7 @@ a.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .focus { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px; margin-bottom: 16px; box-shadow: inset 0 0 0 2px rgba(31, 95, 209, 0.3), 0 20px 40px -30px rgba(31, 95, 209, 0.7); }
 .focus--pay { grid-template-columns: 1fr 300px; }
 .focus__img { position: relative; border-radius: 16px; overflow: hidden; background: var(--paper-2); }
-.focus__img svg { width: 100%; display: block; }
+.focus__img { aspect-ratio: 3 / 4; }
 .focus__txt { display: grid; align-content: center; gap: 8px; }
 .focus__txt small { font-family: var(--sans); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
 .focus__txt h3 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }

@@ -707,6 +707,8 @@
         variant,
         custom: Boolean(opts.custom),
         image: opts.image || "",
+        tint: opts.tint || "",
+        colorId: opts.colorId || "",
       });
     }
 
@@ -739,10 +741,13 @@
     if (!product) return "";
     const key = encodeURIComponent(cartKey(item));
     const imageSrc = item.image || `assets/doors/${product.slug}.jpg`;
+    const media = item.tint
+      ? window.DoorPhoto.html(product.slug, { tint: item.tint, colorId: item.colorId, alt: product.name })
+      : `<img src="${imageSrc}" alt="${esc(product.name)}">`;
     if (mobile) {
       return `
         <div class="m-bag-item">
-          <div class="m-bag-item__media"><img src="${imageSrc}" alt="${esc(product.name)}"></div>
+          <div class="m-bag-item__media">${media}</div>
           <div>
             <p class="m-bag-item__name">${esc(product.name)}</p>
             <p class="m-bag-item__meta">${item.custom ? '<span class="custom-tag">Custom</span> ' : ""}${esc(item.finish)} · ${esc(item.size)}</p>
@@ -760,7 +765,7 @@
     }
     return `
       <div class="line-item">
-        <div class="line-item__media"><img src="${imageSrc}" alt="${esc(product.name)}"></div>
+        <div class="line-item__media">${media}</div>
         <div class="line-item__body">
           <div class="line-item__top">
             <p class="line-item__name">${esc(product.name)}</p>
@@ -1331,167 +1336,25 @@
     ).join("");
   }
 
-  function customizerDoorSvg() {
+  // Customizer preview: the door photo with the chosen finish multiplied over the
+  // door leaf (door-photo.js), plus labels for handle and extras.
+  const FINISH_IDS = { "Natural Oak": "oak", "Smoked Walnut": "walnut", "Blackened Oak": "black", "Bone Lacquer": "bone", "Terra Clay": "clay", "Pale Ash": "ash" };
+
+  function customizerPhoto(withLabels = true) {
     const product = BY_SLUG.get(customize.slug) || PRODUCTS[0];
-    const style = MODEL_STYLES[product.slug] || MODEL_STYLES.arco;
     const finish = customFinish();
     const handle = customHandle();
-    const details = new Set(customize.details);
-    const arch = Boolean(style.arch);
-    const doorPath = arch ? "M136 640 V292 A144 144 0 0 1 424 292 V640 Z" : "M136 84 H424 V640 H136 Z";
-    const framePath = arch ? "M100 640 V288 A180 180 0 0 1 460 288 V640 Z" : "M100 52 H460 V640 H100 Z";
-    const glass = style.glass || product.slug === "arco";
-    const glassPanel = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#cz-flute)"/>`;
-
-    let panels = "";
-    if (product.slug === "arco") {
-      panels = `
-        ${glassPanel(136, 292, 288, 242)}
-        <rect x="136" y="522" width="288" height="16" fill="url(#cz-finish)"/>
-        <rect x="136" y="522" width="288" height="3" fill="#ffffff" opacity=".25"/>
-        <path d="M280 292 V640" stroke="${finish.s2}" stroke-width="4" opacity=".65"/>
-        <path d="M276 292 V640" stroke="#fff" stroke-width="1" opacity=".18"/>`;
-    } else if (product.slug === "linea") {
-      panels = `
-        <path d="M232 84 V640 M340 84 V640" stroke="${finish.s2}" stroke-width="3" opacity=".45"/>
-        <path d="M235 84 V640 M343 84 V640" stroke="#fff" stroke-width="1" opacity=".18"/>`;
-    } else if (product.slug === "vela") {
-      panels = `
-        ${glassPanel(136, 84, 288, 556)}
-        <rect x="136" y="84" width="288" height="556" fill="none" stroke="${finish.s2}" stroke-width="16"/>
-        <path d="M280 84 V640" stroke="${finish.s2}" stroke-width="12"/>
-        <path d="M280 84 V640" stroke="#ffffff" stroke-width="2" opacity=".2"/>`;
-    } else if (product.slug === "nera") {
-      panels = `
-        ${Array.from({ length: 23 }, (_, i) => `<rect x="136" y="${112 + i * 23}" width="244" height="17" fill="${finish.s2}" opacity=".55"/><rect x="136" y="${112 + i * 23}" width="244" height="2" fill="#d9c5a2" opacity=".28"/>`).join("")}
-        <rect x="380" y="84" width="44" height="556" fill="url(#cz-flute)"/>
-        <rect x="376" y="84" width="5" height="556" fill="${finish.s2}"/>`;
-    } else if (product.slug === "lume") {
-      panels = `
-        ${glassPanel(136, 84, 288, 556)}
-        <rect x="136" y="84" width="288" height="556" fill="none" stroke="#252b31" stroke-width="10"/>
-        <rect x="276" y="84" width="10" height="556" fill="#252b31"/>
-        <rect x="128" y="78" width="304" height="10" fill="#252b31"/>`;
-    } else if (product.slug === "terra") {
-      panels = `
-        <circle cx="280" cy="320" r="62" fill="url(#cz-flute)" stroke="${finish.s2}" stroke-width="10"/>`;
-    } else if (product.slug === "onda") {
-      panels = `${Array.from({ length: 9 }, (_, i) => {
-        const y = 190 + i * 46;
-        return `<path d="M146 ${y} Q 213 ${y - 11} 280 ${y} T 414 ${y}" stroke="${finish.s2}" stroke-width="5" opacity=".38" fill="none"/><path d="M146 ${y + 5} Q 213 ${y - 6} 280 ${y + 5} T 414 ${y + 5}" stroke="#fff" stroke-width="1.5" opacity=".18" fill="none"/>`;
-      }).join("")}`;
-    } else if (product.slug === "mesa") {
-      panels = `
-        <rect x="188" y="192" width="184" height="176" fill="${finish.s1}" stroke="${finish.s2}" stroke-width="7"/>
-        <rect x="196" y="200" width="168" height="160" fill="none" stroke="#ffffff" stroke-width="2" opacity=".3"/>
-        <rect x="188" y="456" width="184" height="104" fill="${finish.s1}" stroke="${finish.s2}" stroke-width="7"/>`;
-    }
-
-    let hardware = "";
-    const bar = (x, y, len = 150) => `
-      <rect x="${x}" y="${y}" width="13" height="${len}" rx="6.5" fill="url(#cz-brass)"/>
-      <rect x="${x + 3}" y="${y + 7}" width="3" height="${len - 14}" rx="1.5" fill="#f5dfb5" opacity=".65"/>
-      <circle cx="${x + 6.5}" cy="${y + 12}" r="6" fill="#7b5a2e" opacity=".5"/>
-      <circle cx="${x + 6.5}" cy="${y + len - 12}" r="6" fill="#7b5a2e" opacity=".5"/>`;
-    const lever = (x, y) => `
-      <circle cx="${x}" cy="${y}" r="16" fill="url(#cz-brass)"/>
-      <circle cx="${x}" cy="${y}" r="8" fill="${finish.s2}" opacity=".45"/>
-      <rect x="${x - 82}" y="${y - 6}" width="84" height="12" rx="6" fill="url(#cz-brass)"/>
-      <rect x="${x - 78}" y="${y - 4}" width="55" height="3" rx="1.5" fill="#f5dfb5" opacity=".55"/>`;
-    const knob = (x, y) => `
-      <circle cx="${x}" cy="${y}" r="21" fill="url(#cz-brass)"/>
-      <circle cx="${x - 5}" cy="${y - 6}" r="8" fill="#f5dfb5" opacity=".5"/>`;
-    const edge = (x, y) => `
-      <rect x="${x - 8}" y="${y}" width="12" height="140" rx="3" fill="#1d2024" opacity=".78"/>
-      <rect x="${x - 16}" y="${y + 44}" width="18" height="52" rx="4" fill="#252b31"/>
-      <rect x="${x - 13}" y="${y + 48}" width="5" height="44" rx="2" fill="#9a8a70" opacity=".35"/>`;
-
-    if (product.slug === "arco") {
-      if (handle.id === "bar") hardware = `${bar(240, 382, 146)}${bar(307, 382, 146)}`;
-      else if (handle.id === "lever") hardware = `${lever(244, 450)}${lever(316, 450)}`;
-      else if (handle.id === "knob") hardware = `${knob(244, 452)}${knob(316, 452)}`;
-      else hardware = `${edge(250, 356)}${edge(318, 356)}`;
-    } else if (handle.id === "bar") {
-      hardware = bar(382, 378, 154);
-    } else if (handle.id === "lever") {
-      hardware = lever(382, 450);
-    } else if (handle.id === "knob") {
-      hardware = knob(382, 452);
-    } else {
-      hardware = edge(392, 356);
-    }
-
-    if (details.has("kick")) {
-      hardware += `<rect x="136" y="608" width="288" height="24" fill="url(#cz-brass)"/><rect x="136" y="608" width="288" height="3" fill="#f5dfb5" opacity=".55"/>`;
-    }
-    if (details.has("smart")) {
-      hardware += `<rect x="326" y="334" width="28" height="74" rx="5" fill="#1c2329"/><circle cx="340" cy="348" r="4" fill="${finish.s1}" opacity=".7"/><path d="M333 362h16M333 370h16M333 378h16" stroke="#b9c5cc" stroke-width="2" opacity=".55"/>`;
-    }
-    if (details.has("soft")) {
-      hardware += `<rect x="104" y="318" width="10" height="52" rx="4" fill="url(#cz-brass)" opacity=".85"/><rect x="104" y="474" width="10" height="52" rx="4" fill="url(#cz-brass)" opacity=".85"/>`;
-    }
-
-    return `<svg viewBox="0 0 560 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(
-      product.name
-    )} door configured in ${esc(customize.finish)} with a ${esc(handle.name.toLowerCase())} handle">
-      <defs>
-        <linearGradient id="cz-wall" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f3f7fd"/>
-          <stop offset="58%" stop-color="#e5edf8"/>
-          <stop offset="100%" stop-color="#d5e1f0"/>
-        </linearGradient>
-        <linearGradient id="cz-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#b8c9e0"/>
-          <stop offset="100%" stop-color="#8aa2c4"/>
-        </linearGradient>
-        <linearGradient id="cz-finish" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${finish.s1}"/>
-          <stop offset="100%" stop-color="${finish.s2}"/>
-        </linearGradient>
-        <linearGradient id="cz-sheen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity=".32"/>
-          <stop offset="42%" stop-color="#ffffff" stop-opacity="0"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity=".1"/>
-        </linearGradient>
-        <linearGradient id="cz-brass" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#896532"/>
-          <stop offset="38%" stop-color="#d9b678"/>
-          <stop offset="66%" stop-color="#f0d8a3"/>
-          <stop offset="100%" stop-color="#a37c43"/>
-        </linearGradient>
-        <pattern id="cz-flute" width="9" height="10" patternUnits="userSpaceOnUse">
-          <rect width="9" height="10" fill="#c8d9df"/>
-          <rect width="3" height="10" fill="#ffffff" opacity=".3"/>
-          <rect x="7" width="1" height="10" fill="#5c7480" opacity=".18"/>
-        </pattern>
-        <filter id="cz-shadow" x="-40%" y="-30%" width="180%" height="180%">
-          <feDropShadow dx="14" dy="20" stdDeviation="16" flood-color="#1a2740" flood-opacity=".28"/>
-        </filter>
-        <clipPath id="cz-door-clip"><path d="${doorPath}"/></clipPath>
-      </defs>
-      <rect width="560" height="720" fill="url(#cz-wall)"/>
-      <path d="M0 0 H420 L180 480 H0 Z" fill="#ffffff" opacity=".2"/>
-      <rect y="616" width="560" height="12" fill="#f8fafd"/>
-      <rect y="628" width="560" height="92" fill="url(#cz-floor)"/>
-      <rect y="628" width="560" height="5" fill="#0a2044" opacity=".22"/>
-      <ellipse cx="280" cy="646" rx="185" ry="24" fill="#0a1b33" opacity=".25" filter="url(#cz-shadow)"/>
-      <g filter="url(#cz-shadow)">
-        <path d="${framePath}" fill="#eef3fa" stroke="${finish.s2}" stroke-opacity=".35" stroke-width="2"/>
-        <path d="${doorPath}" fill="url(#cz-finish)"/>
-        <g clip-path="url(#cz-door-clip)">
-          <path d="${doorPath}" fill="url(#cz-sheen)" opacity=".7"/>
-          ${Array.from({ length: 14 }, (_, i) => `<path d="M${146 + i * 21} 84 C ${154 + i * 20} 260, ${138 + i * 22} 470, ${150 + i * 21} 640" stroke="${finish.s2}" stroke-opacity=".07" stroke-width="2" fill="none"/>`).join("")}
-          ${panels}
-          ${hardware}
-        </g>
-        ${details.has("soft") ? `<rect x="108" y="306" width="11" height="54" rx="4" fill="url(#cz-brass)" opacity=".9"/><rect x="108" y="466" width="11" height="54" rx="4" fill="url(#cz-brass)" opacity=".9"/>` : ""}
-        <path d="${doorPath}" fill="none" stroke="${finish.s2}" stroke-width="3" opacity=".45"/>
-      </g>
-      <circle cx="486" cy="602" r="18" fill="#dfe8f5" opacity=".9"/>
-      <path d="M486 602 C 476 570, 500 552, 486 520" stroke="#6f7a5d" stroke-width="3" fill="none"/>
-      <path d="M486 602 C 466 580, 450 590, 442 570" stroke="#6f7a5d" stroke-width="2" fill="none"/>
-      <ellipse cx="486" cy="640" rx="26" ry="6" fill="#0a1b33" opacity=".18"/>
-    </svg>`;
+    const labels = withLabels
+      ? `<span class="dp-chips"><span class="dp-chip"><i class="dp-swatch" style="--c1:${finish.s1};--c2:${finish.s2}"></i>${esc(finish.name)}</span><span class="dp-chip">${esc(handle.name)} handle</span>${customDetailList().map((d) => `<span class="dp-chip">${esc(d.name)}</span>`).join("")}</span>`
+      : "";
+    return window.DoorPhoto.html(product.slug, {
+      tint: finish.s1,
+      colorId: FINISH_IDS[finish.name],
+      alt: `${product.name} door in ${finish.name} with a ${handle.name.toLowerCase()} handle`,
+      eager: true,
+      cls: "door-photo--contain",
+      extra: labels,
+    });
   }
 
   function syncCustomizer() {
@@ -1531,7 +1394,7 @@
       customize.size === "measure" ? "Made to measure · +15%" : `${product.standardSize.replace(" — ", " · ")}`;
     $("#customizerPrice").textContent = money(price);
     $("#customizerAddPrice").textContent = money(price);
-    els.customizerStage.innerHTML = customizerDoorSvg();
+    els.customizerStage.innerHTML = customizerPhoto();
   }
 
   function openCustomize(slug = "arco") {
@@ -1570,7 +1433,6 @@
       customize.size === "measure" ? "Made to measure — 900 × 2100 mm" : product.standardSize;
     const variant = [customize.slug, finish.name, customize.handle, [...customize.details].sort().join("+"), customize.size].join("|");
     const openCart = !isMobile();
-    const previewImage = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(customizerDoorSvg());
     closeCustomize();
     addToBag(product.slug, {
       finish: finishLabel,
@@ -1578,7 +1440,8 @@
       price,
       variant,
       custom: true,
-      image: previewImage,
+      tint: finish.s1,
+      colorId: FINISH_IDS[finish.name],
       qty: 1,
       openCart,
     });

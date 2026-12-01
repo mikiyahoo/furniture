@@ -1,6 +1,6 @@
 /* ==========================================================================
    Shared UI kit for order.html + portal.html
-   Icon sprite, formatting helpers, door preview, modal, toast, OTP.
+   Icon sprite, formatting helpers, door photo, modal, toast, OTP.
    ========================================================================== */
 
 (() => {
@@ -115,79 +115,31 @@
     return `<span class="badge-s badge-s--${t}"><i></i>${l}</span>`;
   }
 
-  /* ---------------------------------------------------------------- door preview */
+  /* ---------------------------------------------------------------- door photo */
 
-  let svgSeq = 0;
-  function doorSvg(opts = {}) {
+  // Door photo tinted to the chosen colour (multiply blend over the door leaf, see
+  // door-photo.js), with labels for opening, key, glass and size.
+  function doorPhoto(o = {}) {
     const FH = window.FH;
-    const id = "d" + ++svgSeq;
-    const tpl = opts.template || "linea";
-    const prod = FH.BY_SLUG[tpl] || FH.PRODUCTS[1];
-    const c = FH.COLOR[opts.color] || FH.COLORS[0];
-    const right = opts.opening !== "left";
-    const dims = opts.dims;
-    const arch = prod.arch;
-    const W = 300, H = 400;
-    const dx = 75, dy = 50, dw = 150, dh = 290;
-    const top = dy, bottom = dy + dh;
-    const doorPath = arch ? `M${dx} ${bottom} V${top + dw / 2} A${dw / 2} ${dw / 2} 0 0 1 ${dx + dw} ${top + dw / 2} V${bottom} Z` : `M${dx} ${top} H${dx + dw} V${bottom} H${dx} Z`;
-    const frame = arch ? `M${dx - 10} ${bottom} V${top + dw / 2} A${dw / 2 + 10} ${dw / 2 + 10} 0 0 1 ${dx + dw + 10} ${top + dw / 2} V${bottom} Z` : `M${dx - 10} ${top - 10} H${dx + dw + 10} V${bottom} H${dx - 10} Z`;
-    const glassFill = `url(#${id}g)`;
-    let deco = "";
-    switch (tpl) {
-      case "arco": deco = `<rect x="${dx}" y="${top}" width="${dw}" height="130" fill="${glassFill}"/><path d="M150 ${top} V${bottom}" stroke="${c.s2}" stroke-width="3"/>`; break;
-      case "linea": deco = `<path d="M118 ${top} V${bottom} M178 ${top} V${bottom}" stroke="${c.s2}" stroke-width="2.5" opacity=".55"/>`; break;
-      case "vela": deco = `<rect x="${dx + 10}" y="${top + 10}" width="${dw - 20}" height="${dh - 20}" fill="${glassFill}" stroke="${c.s2}" stroke-width="6"/>`; break;
-      case "nera": deco = Array.from({ length: 13 }, (_, i) => `<rect x="${dx}" y="${top + 12 + i * 21}" width="${dw - 28}" height="14" fill="${c.s2}" opacity=".5"/>`).join("") + `<rect x="${dx + dw - 24}" y="${top}" width="24" height="${dh}" fill="${glassFill}"/>`; break;
-      case "lume": deco = `<rect x="${dx + 6}" y="${top + 6}" width="${dw - 12}" height="${dh - 12}" fill="${glassFill}"/><path d="M150 ${top} V${bottom}" stroke="#252b31" stroke-width="6"/><rect x="${dx}" y="${top}" width="${dw}" height="${dh}" fill="none" stroke="#252b31" stroke-width="6"/>`; break;
-      case "terra": deco = `<circle cx="150" cy="${top + 120}" r="32" fill="${glassFill}" stroke="${c.s2}" stroke-width="6"/>`; break;
-      case "onda": deco = Array.from({ length: 7 }, (_, i) => { const y = top + 80 + i * 30; return `<path d="M${dx + 8} ${y} Q ${dx + 45} ${y - 8} 150 ${y} T ${dx + dw - 8} ${y}" stroke="${c.s2}" stroke-width="3" opacity=".45" fill="none"/>`; }).join(""); break;
-      default: deco = `<rect x="${dx + 25}" y="${top + 30}" width="${dw - 50}" height="110" fill="none" stroke="${c.s2}" stroke-width="4"/><rect x="${dx + 25}" y="${top + 170}" width="${dw - 50}" height="90" fill="none" stroke="${c.s2}" stroke-width="4"/>`;
-    }
-    if (opts.glass && !prod.glass) deco += `<rect x="${dx + 30}" y="${top + 24}" width="${dw - 60}" height="70" rx="4" fill="${glassFill}" stroke="${c.s2}" stroke-width="3"/>`;
-
-    // handle on the opening side
-    const hx = right ? dx + dw - 22 : dx + 22;
-    const hy = top + dh * 0.53;
-    let hw = `<rect x="${hx - 3}" y="${hy - 36}" width="6" height="72" rx="3" fill="url(#${id}b)"/>`;
-    if (opts.key === "with") {
-      const k = opts.keyType || "cylinder";
-      const ky = hy + 50;
-      if (k === "cylinder") hw += `<circle cx="${hx}" cy="${ky}" r="6" fill="url(#${id}b)"/><rect x="${hx - 1.2}" y="${ky - 2}" width="2.4" height="6" fill="#4a3520"/>`;
-      if (k === "security") hw += `<circle cx="${hx}" cy="${ky}" r="6" fill="url(#${id}b)"/><circle cx="${hx}" cy="${hy - 52}" r="6" fill="url(#${id}b)"/><rect x="${hx - 1.2}" y="${ky - 2}" width="2.4" height="6" fill="#4a3520"/><rect x="${hx - 1.2}" y="${hy - 54}" width="2.4" height="6" fill="#4a3520"/>`;
-      if (k === "keypad") hw += `<rect x="${hx - 9}" y="${hy - 88}" width="18" height="34" rx="3" fill="#1c2329"/>${[0, 1, 2].map((r) => [0, 1].map((cc) => `<circle cx="${hx - 3.5 + cc * 7}" cy="${hy - 80 + r * 8}" r="1.6" fill="#9fc2ff"/>`).join("")).join("")}`;
-      if (k === "finger") hw += `<rect x="${hx - 9}" y="${hy - 88}" width="18" height="34" rx="9" fill="#1c2329"/><circle cx="${hx}" cy="${hy - 71}" r="5.5" fill="none" stroke="#9fc2ff" stroke-width="1.4"/><circle cx="${hx}" cy="${hy - 71}" r="2.6" fill="none" stroke="#9fc2ff" stroke-width="1.2"/>`;
-    }
-    // hinges on the other side + swing arc
-    const hingeX = right ? dx + 1 : dx + dw - 5;
-    const hinges = [top + 30, top + dh / 2, bottom - 40].map((y) => `<rect x="${hingeX}" y="${y}" width="4" height="22" rx="1.5" fill="#9a8a70"/>`).join("");
-    const swing = right
-      ? `<path d="M${dx} ${bottom + 4} A${dw} ${dw * 0.32} 0 0 0 ${dx + dw} ${bottom + 4}" stroke="#1f5fd1" stroke-dasharray="4 5" fill="none" opacity=".45"/>`
-      : `<path d="M${dx + dw} ${bottom + 4} A${dw} ${dw * 0.32} 0 0 1 ${dx} ${bottom + 4}" stroke="#1f5fd1" stroke-dasharray="4 5" fill="none" opacity=".45"/>`;
-
-    const dimMarks = dims
-      ? `<g font-family="Bahnschrift, Segoe UI, sans-serif" font-size="11" fill="#1a2f50">
-          <path d="M${dx} 22 H${dx + dw}" stroke="#1a2f50" stroke-width="1"/><path d="M${dx} 17 V27 M${dx + dw} 17 V27" stroke="#1a2f50"/>
-          <rect x="${150 - 30}" y="13" width="60" height="17" rx="8.5" fill="#fff"/><text x="150" y="25" text-anchor="middle">${esc(dims.w)} cm</text>
-          <path d="M${dx + dw + 30} ${top} V${bottom}" stroke="#1a2f50" stroke-width="1"/><path d="M${dx + dw + 25} ${top} H${dx + dw + 35} M${dx + dw + 25} ${bottom} H${dx + dw + 35}" stroke="#1a2f50"/>
-          <rect x="${dx + dw + 8}" y="${(top + bottom) / 2 - 9}" width="44" height="18" rx="9" fill="#fff"/><text x="${dx + dw + 30}" y="${(top + bottom) / 2 + 4}" text-anchor="middle">${esc(dims.h)}</text>
-        </g>`
-      : "";
-
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(prod.name)} door in ${esc(c.name)}">
-      <defs>
-        <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.s1}"/><stop offset="1" stop-color="${c.s2}"/></linearGradient>
-        <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#896532"/><stop offset=".5" stop-color="#f0d8a3"/><stop offset="1" stop-color="#a37c43"/></linearGradient>
-        <pattern id="${id}g" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="6" height="8" fill="#c8d9e4"/><rect width="2" height="8" fill="#fff" opacity=".45"/></pattern>
-        <clipPath id="${id}c"><path d="${doorPath}"/></clipPath>
-      </defs>
-      <rect width="${W}" height="${H}" fill="#eaf0f9"/>
-      <rect y="${bottom}" width="${W}" height="${H - bottom}" fill="#c9d7ea"/>
-      <path d="${frame}" fill="#f8fafd" stroke="#b8c7dc"/>
-      <path d="${doorPath}" fill="url(#${id}f)"/>
-      <g clip-path="url(#${id}c)">${deco}<path d="${doorPath}" fill="#fff" opacity=".06"/></g>
-      ${hinges}${hw}${swing}${dimMarks}
-    </svg>`;
+    const p = FH.BY_SLUG[o.template] || FH.BY_SLUG[o.product] || FH.PRODUCTS[0];
+    const c = o.color ? FH.COLOR[o.color] : null;
+    const chips = [];
+    if (c) chips.push(`<span class="dp-chip"><i class="dp-swatch" style="--c1:${c.s1};--c2:${c.s2}"></i>${esc(c.name)}</span>`);
+    if (o.dims && o.dims.w && o.dims.h) chips.push(`<span class="dp-chip">${icon("ruler")}${esc(o.dims.w)} × ${esc(o.dims.h)} cm</span>`);
+    if (o.opening) chips.push(`<span class="dp-chip">${icon(o.opening === "left" ? "back" : "arrow")}${o.opening === "left" ? "Left" : "Right"} hand</span>`);
+    if (o.key) chips.push(`<span class="dp-chip">${icon("key")}${o.key === "with" ? esc((FH.KEY[o.keyType] || FH.KEY_TYPES[0]).short) : "No key"}</span>`);
+    if (o.glass) chips.push(`<span class="dp-chip">${icon("glass")}Custom glass</span>`);
+    const extra = (o.badge || "") + (o.compact
+      ? c ? `<i class="dp-swatch dp-swatch--corner" style="--c1:${c.s1};--c2:${c.s2}" title="${esc(c.name)}"></i>` : ""
+      : chips.length && o.labels !== false ? `<span class="dp-chips">${chips.join("")}</span>` : "");
+    return window.DoorPhoto.html(p.slug, {
+      tint: c ? c.s1 : null,
+      colorId: o.color,
+      alt: `${p.name} door${c ? " in " + c.name : ""}`,
+      eager: o.eager,
+      cls: [o.compact ? "is-compact" : "", o.contain ? "door-photo--contain" : ""].join(" "),
+      extra,
+    });
   }
 
   /* ---------------------------------------------------------------- toast */
@@ -378,6 +330,6 @@
 
   function initials(name) { return String(name).split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase(); }
 
-  window.UI = { ICONS, injectSprite, $, $$, esc, money, icon, date, ago, badge, payBadge, doorSvg, toast, modal, confirm: confirmDialog, otp, bindUploads, initials, fieldHtml };
+  window.UI = { ICONS, injectSprite, $, $$, esc, money, icon, date, ago, badge, payBadge, doorPhoto, toast, modal, confirm: confirmDialog, otp, bindUploads, initials, fieldHtml };
   injectSprite();
 })();

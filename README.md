@@ -60,7 +60,8 @@ Mock data lives in `data.js` and is stored in `localStorage`, so a change made i
 
 ```
 data.js     mock catalogue, statuses, seed orders, pricing, workflow store
-ui.js       icons, door preview, modal, OTP, toast, upload helpers
+door-photo.js  door photo with the chosen colour multiplied over the door leaf
+ui.js       icons, door photo labels, modal, OTP, toast, upload helpers
 kit.css     shared components (fields, badges, modal, upload, switches)
 order.*     customer ordering wizard
 portal.*    role portal
@@ -79,7 +80,7 @@ preview/                    reference screenshots
 
 ## Art direction
 
-The eight door pictures are AI-generated photographs (9:16, 864 × 1536 JPG), one per door, cropped differently for the catalogue (3:4) and the mobile feed (full screen). The original SVG illustrations made by `scripts/generate-doors.mjs` are still in `assets/doors/` but no longer used.
+The eight door pictures are AI-generated photographs (9:16, 864 × 1536 JPG), one per door, cropped differently for the catalogue (3:4) and the mobile feed (full screen). The original SVG illustrations made by `scripts/generate-doors.mjs` are still in `assets/doors/` but no longer used. To preview other colours, `door-photo.js` lays the chosen colour over the door leaf with a multiply blend (each door's outline is stored there), so grain and shadows stay visible. Multiply can only darken, so light colours barely change a dark door.
 
 Typography is sans-serif throughout: Century Gothic for display headlines and product names, Bahnschrift for labels and interface text, and Candara for reading copy.
 

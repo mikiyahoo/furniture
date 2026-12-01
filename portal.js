@@ -7,7 +7,7 @@
 (() => {
   "use strict";
   const FH = window.FH;
-  const { $, $$, esc, money, icon, date, ago, badge, payBadge, doorSvg, toast, modal, otp, initials } = window.UI;
+  const { $, $$, esc, money, icon, date, ago, badge, payBadge, doorPhoto, toast, modal, otp, initials } = window.UI;
   const S = FH.STATUS;
 
   /* ---------------------------------------------------------------- navigation per role */
@@ -559,13 +559,8 @@
 
   /* ---------------------------------------------------------------- shared bits */
 
-  // Photo of the chosen design, with a swatch of the ordered color.
-  const photoOf = (o) => FH.BY_SLUG[o.spec.template] || prod(o);
-  const thumb = (o, cls = "") => {
-    const c = FH.COLOR[o.spec.color];
-    const p = photoOf(o);
-    return `<span class="o-thumb ${cls}"><img src="assets/doors/${p.slug}.jpg" alt="" loading="lazy"><i class="o-thumb__dot" style="--c1:${c.s1};--c2:${c.s2}" title="${esc(c.name)}"></i></span>`;
-  };
+  // Photo of the chosen design, tinted to the ordered colour.
+  const thumb = (o, cls = "") => `<span class="o-thumb ${cls}">${doorPhoto({ template: o.spec.template, product: o.spec.product, color: o.spec.color, compact: true })}</span>`;
   const typeChip = (o) => `<span class="type-chip ${o.type === "custom" ? "is-custom" : ""}">${o.type === "custom" ? "Custom" : "Standard"}</span>`;
   const place = (o) => { const l = loc(o); return l.city === "Addis Ababa" ? l.subcity : l.city; };
 
@@ -1027,11 +1022,7 @@
     return `<section class="card">
       <div class="card__head"><h3>Order details</h3>${actionsFor(o, state.role).some((a) => a.id === "editOrder") ? `<button class="link-btn" data-act="editOrder" data-id="${o.id}">${icon("pencil")}Edit</button>` : ""}</div>
       <div class="spec">
-        <div class="spec__img" data-view="photo">
-          <img class="spec__photo" src="assets/doors/${photoOf(o).slug}.jpg" alt="${esc(photoOf(o).name)} door" loading="lazy">
-          <div class="spec__config">${doorSvg({ template: s.template, color: s.color, opening: s.opening, key: s.key, keyType: s.keyType, glass: s.glass, dims: { w: s.width, h: (s.height / 100).toFixed(2) + " m" } })}</div>
-          <div class="spec__switch" role="group" aria-label="Picture"><button type="button" class="is-active" data-spec-view="photo" aria-pressed="true">Photo</button><button type="button" data-spec-view="config" aria-pressed="false">Configured</button></div>
-        </div>
+        <div class="spec__img">${doorPhoto({ template: s.template, product: s.product, color: s.color, compact: true, eager: true })}</div>
         <div class="spec__kv">
           ${row("Category", esc(o.category))}
           ${row("Order type", o.type === "custom" ? "Custom design" : s.mode === "as-is" ? "Standard · as shown" : "Standard · predefined")}
@@ -1056,7 +1047,7 @@
       <div class="card__head"><h3>Designs <span class="muted">${o.designs.length} version${o.designs.length === 1 ? "" : "s"}</span></h3>${can ? `<button class="btn btn--ink btn--sm" data-act="uploadDesign" data-id="${o.id}">${icon("upload")}${esc(can.label)}</button>` : ""}</div>
       <div class="card__body">${o.designs.length ? `<div class="designs">${[...o.designs].reverse().map((d) => `
         <article class="design design--${d.status}">
-          <div class="design__img">${doorSvg({ template: d.template, color: d.color, opening: o.spec.opening, key: o.spec.key, keyType: o.spec.keyType, glass: o.spec.glass })}<span class="design__v">v${d.v}</span></div>
+          <div class="design__img">${doorPhoto({ template: d.template, color: d.color, compact: true, badge: `<span class="design__v">v${d.v}</span>` })}</div>
           <div class="design__txt">
             <span class="badge-s badge-s--${d.status === "approved" ? "success" : d.status === "rejected" ? "danger" : "warn"}"><i></i>${d.status === "approved" ? "Approved" : d.status === "rejected" ? "Changes requested" : "Waiting for customer"}</span>
             <small>${date(d.at, true)} · ${esc(d.note)}</small>
@@ -1185,7 +1176,7 @@
     let focus = "";
     if (o.status === "customer_design_review" && latestDesign) {
       focus = `<section class="card focus">
-        <div class="focus__img">${doorSvg({ template: latestDesign.template, color: latestDesign.color, opening: o.spec.opening, key: o.spec.key, keyType: o.spec.keyType, glass: o.spec.glass })}<span class="design__v">v${latestDesign.v}</span></div>
+        <div class="focus__img">${doorPhoto({ template: latestDesign.template, color: latestDesign.color, opening: o.spec.opening, key: o.spec.key, keyType: o.spec.keyType, glass: o.spec.glass, badge: `<span class="design__v">v${latestDesign.v}</span>` })}</div>
         <div class="focus__txt"><small>Design ready for your review</small><h3>Do you like this design?</h3><p>${esc(latestDesign.note)} — ${esc(FH.ROLE.designer.person)}</p>
           ${o.designs.length > 1 ? `<p class="muted">Previous version: “${esc(o.designs[o.designs.length - 2].comment)}”</p>` : ""}
           <div class="focus__btns"><button class="btn btn--success" data-act="approveDesign" data-id="${o.id}">${icon("check")}Approve design</button><button class="btn btn--soft" data-act="rejectDesign" data-id="${o.id}">${icon("pencil")}Request changes</button></div></div>
@@ -1413,13 +1404,6 @@
   /* ---------------------------------------------------------------- events */
 
   document.addEventListener("click", async (e) => {
-    const sv = e.target.closest("[data-spec-view]");
-    if (sv) {
-      const box = sv.closest(".spec__img");
-      box.dataset.view = sv.dataset.specView;
-      $$("[data-spec-view]", box).forEach((b) => { const on = b === sv; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
-      return;
-    }
     const t = e.target.closest("[data-act], [data-tab], [data-open], [data-more], [data-more-nav], [data-back], [data-reset], [data-role-menu], [data-go], [data-mark-read], [data-admin], [data-open-search], [data-read], [data-edit-profile], [data-add-address]");
     if (!t) return;
     if (t.dataset.act) { e.preventDefault(); const o = FH.get(t.dataset.id); if (o) runAction(t.dataset.act, o); return; }
