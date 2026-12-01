@@ -559,7 +559,13 @@
 
   /* ---------------------------------------------------------------- shared bits */
 
-  const thumb = (o, cls = "") => `<span class="o-thumb ${cls}">${doorSvg({ template: o.spec.template, color: o.spec.color, opening: o.spec.opening, key: o.spec.key, keyType: o.spec.keyType, glass: o.spec.glass })}</span>`;
+  // Photo of the chosen design, with a swatch of the ordered color.
+  const photoOf = (o) => FH.BY_SLUG[o.spec.template] || prod(o);
+  const thumb = (o, cls = "") => {
+    const c = FH.COLOR[o.spec.color];
+    const p = photoOf(o);
+    return `<span class="o-thumb ${cls}"><img src="assets/doors/${p.slug}.jpg" alt="" loading="lazy"><i class="o-thumb__dot" style="--c1:${c.s1};--c2:${c.s2}" title="${esc(c.name)}"></i></span>`;
+  };
   const typeChip = (o) => `<span class="type-chip ${o.type === "custom" ? "is-custom" : ""}">${o.type === "custom" ? "Custom" : "Standard"}</span>`;
   const place = (o) => { const l = loc(o); return l.city === "Addis Ababa" ? l.subcity : l.city; };
 
@@ -1021,7 +1027,11 @@
     return `<section class="card">
       <div class="card__head"><h3>Order details</h3>${actionsFor(o, state.role).some((a) => a.id === "editOrder") ? `<button class="link-btn" data-act="editOrder" data-id="${o.id}">${icon("pencil")}Edit</button>` : ""}</div>
       <div class="spec">
-        <div class="spec__img">${doorSvg({ template: s.template, color: s.color, opening: s.opening, key: s.key, keyType: s.keyType, glass: s.glass, dims: { w: s.width, h: (s.height / 100).toFixed(2) + " m" } })}</div>
+        <div class="spec__img" data-view="photo">
+          <img class="spec__photo" src="assets/doors/${photoOf(o).slug}.jpg" alt="${esc(photoOf(o).name)} door" loading="lazy">
+          <div class="spec__config">${doorSvg({ template: s.template, color: s.color, opening: s.opening, key: s.key, keyType: s.keyType, glass: s.glass, dims: { w: s.width, h: (s.height / 100).toFixed(2) + " m" } })}</div>
+          <div class="spec__switch" role="group" aria-label="Picture"><button type="button" class="is-active" data-spec-view="photo" aria-pressed="true">Photo</button><button type="button" data-spec-view="config" aria-pressed="false">Configured</button></div>
+        </div>
         <div class="spec__kv">
           ${row("Category", esc(o.category))}
           ${row("Order type", o.type === "custom" ? "Custom design" : s.mode === "as-is" ? "Standard · as shown" : "Standard · predefined")}
@@ -1403,6 +1413,13 @@
   /* ---------------------------------------------------------------- events */
 
   document.addEventListener("click", async (e) => {
+    const sv = e.target.closest("[data-spec-view]");
+    if (sv) {
+      const box = sv.closest(".spec__img");
+      box.dataset.view = sv.dataset.specView;
+      $$("[data-spec-view]", box).forEach((b) => { const on = b === sv; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+      return;
+    }
     const t = e.target.closest("[data-act], [data-tab], [data-open], [data-more], [data-more-nav], [data-back], [data-reset], [data-role-menu], [data-go], [data-mark-read], [data-admin], [data-open-search], [data-read], [data-edit-profile], [data-add-address]");
     if (!t) return;
     if (t.dataset.act) { e.preventDefault(); const o = FH.get(t.dataset.id); if (o) runAction(t.dataset.act, o); return; }

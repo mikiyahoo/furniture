@@ -76,9 +76,31 @@
 
   /* ---------------------------------------------------------------- preview + price */
 
+  // Photo vs configured drawing. Auto: photo on the browse/summary steps,
+  // drawing while sizes and options are being changed. Custom designs have no photo.
+  let previewView = null;
+  function currentView() {
+    if (d.spec.mode === "custom") return "config";
+    if (previewView) return previewView;
+    return submitted || ["design", "details", "review", "pay"].includes(STEPS[d.step].id) ? "photo" : "config";
+  }
+
   function renderPreview() {
     const s = d.spec;
-    els.stage.innerHTML = doorSvg({ template: s.template, color: s.color, opening: s.opening, key: s.key, keyType: s.keyType, glass: s.glass, dims: { w: s.width || "—", h: s.height ? (s.height / 100).toFixed(2) + " m" : "—" } });
+    const view = currentView();
+    const tpl = FH.BY_SLUG[s.template] || FH.BY_SLUG[s.product];
+    const config = doorSvg({ template: s.template, color: s.color, opening: s.opening, key: s.key, keyType: s.keyType, glass: s.glass, dims: { w: s.width || "—", h: s.height ? (s.height / 100).toFixed(2) + " m" : "—" } });
+    els.stage.innerHTML = view === "photo"
+      ? `<img class="ow-photo" src="assets/doors/${tpl.slug}.jpg" alt="${esc(tpl.name)} door">`
+      : config;
+    els.stage.dataset.view = view;
+    els.stage.parentElement.querySelector(".ow-view")?.remove();
+    if (s.mode !== "custom") {
+      els.stage.insertAdjacentHTML("afterend", `<div class="ow-view" role="group" aria-label="Preview">
+        <button class="${view === "photo" ? "is-active" : ""}" data-view="photo" aria-pressed="${view === "photo"}">${icon("image")}Photo</button>
+        <button class="${view === "config" ? "is-active" : ""}" data-view="config" aria-pressed="${view === "config"}">${icon("palette")}Your options</button>
+      </div>`);
+    }
     const prod = FH.BY_SLUG[s.product];
     const tags = [
       [prod.name, "door"],
@@ -477,6 +499,7 @@
   }
 
   function go(step) {
+    previewView = null;
     if (step > d.step) {
       for (let i = d.step; i < step; i++) {
         const e = validate(i);
@@ -540,6 +563,8 @@
 
   function setSpec(k, v, rerender = true) {
     d.spec[k] = v;
+    // show the drawing when an option the photo can't show changes
+    if (["color", "opening", "key", "keyType", "glass"].includes(k)) previewView = "config";
     delete errors[k];
     save();
     if (rerender) render();
@@ -550,6 +575,7 @@
     const t = e.target.closest("button, [data-map]");
     if (!t) return;
     const ds = t.dataset;
+    if (ds.view) { previewView = ds.view; return renderPreview(); }
     if (ds.goto != null && !t.disabled) return go(Number(ds.goto));
     if (t.matches("[data-next]")) return d.step === STEPS.length - 1 ? submit() : go(d.step + 1);
     if (t.matches("[data-back]")) return go(d.step - 1);
