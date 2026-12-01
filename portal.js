@@ -1249,7 +1249,7 @@
       ${pageHead("Products & templates", "Manage categories, products and predefined design templates. Disabled templates are hidden from the configurator.", `<button class="btn btn--ink btn--sm" data-admin="addProduct">${icon("plus")}Add product</button>`)}
       <div class="prod-admin">${FH.PRODUCTS.map((p) => { const x = t.find((y) => y.slug === p.slug) || { enabled: true, uses: 0 }; return `
         <article class="pa card ${x.enabled ? "" : "is-off"}">
-          <img src="assets/doors/${p.slug}.svg" alt="" loading="lazy">
+          <img src="assets/doors/${p.slug}.jpg" alt="" loading="lazy">
           <div class="pa__body"><b>${p.name}</b><small>${esc(p.category)} · base ${money(p.price)}</small><small>${x.uses} orders used this template</small></div>
           <label class="pa__toggle"><input type="checkbox" class="switch" data-tpl="${p.slug}" ${x.enabled ? "checked" : ""}><span>${x.enabled ? "Enabled" : "Disabled"}</span></label>
           <button class="btn btn--soft btn--sm" data-admin="editProduct" data-slug="${p.slug}">${icon("pencil")}Edit</button>

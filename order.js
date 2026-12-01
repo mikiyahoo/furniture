@@ -197,7 +197,7 @@
     const s = d.spec;
     const products = FH.PRODUCTS.map((p) => `
       <button class="prod-card ${s.product === p.slug ? "is-active" : ""}" data-product="${p.slug}" aria-pressed="${s.product === p.slug}">
-        <img src="assets/doors/${p.slug}.svg" alt="" loading="lazy">
+        <img src="assets/doors/${p.slug}.jpg" alt="" loading="lazy">
         <span><b>${p.name}</b><small>${esc(p.category)}</small><em>from ${money(p.price)}</em></span>
       </button>`).join("");
     const modes = [

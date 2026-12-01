@@ -430,7 +430,7 @@
     return `
       <article class="card" data-product="${product.slug}">
         <div class="card__media" data-quickview="${product.slug}" role="button" tabindex="0" aria-label="Quick view ${esc(product.name)}">
-          <img src="assets/doors/${product.slug}.svg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="lazy" width="1080" height="1920">
+          <img src="assets/doors/${product.slug}.jpg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="lazy" width="1080" height="1920">
           <div class="card__tags">
             ${product.tag ? `<span class="card__tag${product.tag === "New" ? " card__tag--ink" : ""}">${esc(product.tag)}</span>` : ""}
           </div>
@@ -560,7 +560,7 @@
   function searchResultMarkup(product) {
     return `
       <button class="search-result" data-quickview="${product.slug}">
-        <span class="search-result__media"><img src="assets/doors/${product.slug}.svg" alt="${esc(product.name)} door" loading="lazy"></span>
+        <span class="search-result__media"><img src="assets/doors/${product.slug}.jpg" alt="${esc(product.name)} door" loading="lazy"></span>
         <span class="search-result__name">${esc(product.name)} <span>${money(product.price)}</span></span>
         <span class="search-result__meta">${esc(product.type)}</span>
       </button>`;
@@ -617,7 +617,7 @@
     const finish = product.finishes[state.quick.finishIndex] || product.finishes[0];
     const price = priceFor(product, state.quick.size);
 
-    $("#quickImage").src = `assets/doors/${product.slug}.svg`;
+    $("#quickImage").src = `assets/doors/${product.slug}.jpg`;
     $("#quickImage").alt = `${product.name} door in ${finish.name}`;
     $("#quickTitle").textContent = product.name;
     $("#quickTag").textContent = product.tag || "";
@@ -738,7 +738,7 @@
     const product = BY_SLUG.get(item.slug);
     if (!product) return "";
     const key = encodeURIComponent(cartKey(item));
-    const imageSrc = item.image || `assets/doors/${product.slug}.svg`;
+    const imageSrc = item.image || `assets/doors/${product.slug}.jpg`;
     if (mobile) {
       return `
         <div class="m-bag-item">
@@ -897,7 +897,7 @@
           .map(
             (p) => `
         <div class="line-item">
-          <div class="line-item__media"><img src="assets/doors/${p.slug}.svg" alt="${esc(p.name)}"></div>
+          <div class="line-item__media"><img src="assets/doors/${p.slug}.jpg" alt="${esc(p.name)}"></div>
           <div class="line-item__body">
             <div class="line-item__top">
               <p class="line-item__name">${esc(p.name)}</p>
@@ -959,7 +959,7 @@
     return `
       <article class="m-card">
         <div class="m-card__media" data-quickview="${product.slug}">
-          <img src="assets/doors/${product.slug}.svg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="lazy">
+          <img src="assets/doors/${product.slug}.jpg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="lazy">
           ${product.tag ? `<span class="m-card__tag">${esc(product.tag)}</span>` : ""}
           <button class="m-card__wish${isSaved ? " is-saved" : ""}" data-wish="${product.slug}" aria-label="Save ${esc(
       product.name
@@ -1053,7 +1053,7 @@
     const product = PRODUCTS[0];
     return `
       <article class="feed-item feed-item--intro" data-feed-index="0">
-        <img class="feed-media" src="assets/doors/${product.slug}.svg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="eager">
+        <img class="feed-media" src="assets/doors/${product.slug}.jpg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="eager">
         <div class="feed-shade"></div>
         <div class="feed-content">
           <div class="feed-info">
@@ -1070,7 +1070,7 @@
   function productHeroMarkup(product, index = 1) {
     return `
       <article class="feed-item" data-slug="${product.slug}" data-feed-index="${index}">
-        <img class="feed-media" src="assets/doors/${product.slug}.svg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="${index < 2 ? "eager" : "lazy"}">
+        <img class="feed-media" src="assets/doors/${product.slug}.jpg" alt="${esc(product.name)} door in ${esc(product.finish)}" loading="${index < 2 ? "eager" : "lazy"}">
         <div class="feed-shade"></div>
         <div class="feed-content">
           <div class="feed-info">
@@ -1213,7 +1213,7 @@
     if (product) {
       card.dataset.filterCustomize = product.slug;
       $("[data-filter-customize-name]", card).textContent = `Customize ${product.name}`;
-      $("img", card).src = `assets/doors/${product.slug}.svg`;
+      $("img", card).src = `assets/doors/${product.slug}.jpg`;
     }
     $("#filterTitle").textContent = product ? "Customize" : "Filter";
     els.filterOverlay.hidden = false;
@@ -1313,7 +1313,7 @@
   function buildCustomizerOptions() {
     els.customizerModels.innerHTML = PRODUCTS.map((p) => {
       const style = MODEL_STYLES[p.slug] || { label: "Door" };
-      return `<button class="model-btn" data-custom-model="${p.slug}" aria-label="${esc(p.name)}, ${esc(style.label)}"><img src="assets/doors/${p.slug}.svg" alt="" loading="lazy"><b>${p.name}</b></button>`;
+      return `<button class="model-btn" data-custom-model="${p.slug}" aria-label="${esc(p.name)}, ${esc(style.label)}"><img src="assets/doors/${p.slug}.jpg" alt="" loading="lazy"><b>${p.name}</b></button>`;
     }).join("");
 
     els.customizerFinishes.innerHTML = CUSTOM_FINISHES.map(
