@@ -236,7 +236,7 @@
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const money = (n) => "Br\u00a0" + Math.round(n).toLocaleString("en-US");
+  const money = (n) => "ETB\u00a0" + Math.round(n).toLocaleString("en-US");
   const pad = (n) => String(n).padStart(2, "0");
   const esc = (str) =>
     String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2048,6 +2048,11 @@
       syncCustomizer();
     });
     $("[data-custom-add]").addEventListener("click", addCustomizedDoor);
+    $("[data-custom-order]")?.addEventListener("click", () => {
+      const colorIds = { "Natural Oak": "oak", "Smoked Walnut": "walnut", "Blackened Oak": "black", "Bone Lacquer": "bone", "Terra Clay": "clay", "Pale Ash": "ash" };
+      const params = new URLSearchParams({ product: customize.slug, mode: "predefined", color: colorIds[customize.finish] || "oak" });
+      window.location.href = "order.html?" + params.toString();
+    });
     $("[data-quick-customize]").addEventListener("click", () => {
       const slug = state.quick?.slug || "arco";
       closeQuick();
@@ -2108,7 +2113,7 @@
           showToast("Your bag is empty", "i-bag");
           return;
         }
-        showToast("Concept store — checkout is not connected yet", "i-bag");
+        window.location.href = "order.html?from=bag";
       })
     );
 

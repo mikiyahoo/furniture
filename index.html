@@ -60,6 +60,7 @@
         <a href="#materials" class="nav__link">Finishes</a>
         <button class="nav__link" data-customize>Customize</button>
         <button class="nav__link" data-contact>Contact</button>
+        <a href="portal.html#/customer/orders" class="nav__link">My orders</a>
       </nav>
       <div class="header__actions">
         <button class="icon-btn" data-open-search aria-label="Search the collection">
@@ -91,7 +92,7 @@
       <figure class="hero__figure">
         <img src="assets/doors/arco.svg" alt="Arco arched double door in natural oak with reeded glass" width="1080" height="1920">
         <button class="hero__pill" data-quickview="arco">
-          <span><b>Arco</b><small>From Br 372,000</small></span>
+          <span><b>Arco</b><small>From ETB 372,000</small></span>
           <svg class="icon"><use href="#i-arrow-up-right"/></svg>
         </button>
       </figure>
@@ -192,6 +193,8 @@
       <button data-samples>Samples</button>
       <button data-consult>Book a visit</button>
       <button data-contact>Contact</button>
+      <a href="portal.html#/customer/orders">My orders</a>
+      <a href="portal.html#/seller/dashboard">Staff portal</a>
     </nav>
     <span class="footer__copy">© 2026 PORTE</span>
   </footer>
@@ -306,7 +309,7 @@
           <button class="btn btn--ink" data-m-view="feed">Browse doors</button>
         </div>
         <div class="m-bag-summary" data-m-bag-summary hidden>
-          <div class="m-bag-line"><span>Subtotal</span><b data-m-subtotal>Br 0</b></div>
+          <div class="m-bag-line"><span>Subtotal</span><b data-m-subtotal>ETB 0</b></div>
           <button class="btn btn--ink btn--full" data-checkout>Checkout <svg class="icon"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
@@ -318,11 +321,13 @@
       </header>
       <div class="m-you-body">
         <nav class="m-you-menu" aria-label="Account links">
+          <a href="portal.html#/customer/orders"><svg class="icon"><use href="#i-bag"/></svg><span>My orders</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></a>
           <button data-m-view="saved"><svg class="icon"><use href="#i-heart"/></svg><span>Saved doors</span><b class="m-you-menu__count" data-saved-count hidden>0</b><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
           <button data-customize><svg class="icon"><use href="#i-settings"/></svg><span>Customize a door</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
           <button data-contact><svg class="icon"><use href="#i-mail"/></svg><span>Contact us</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
           <button data-consult><svg class="icon"><use href="#i-eye"/></svg><span>Book a visit</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
           <button data-samples><svg class="icon"><use href="#i-leaf"/></svg><span>Free samples</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></button>
+          <a href="portal.html#/seller/dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>Staff portal</span><svg class="icon m-you-menu__chev"><use href="#i-arrow-up-right"/></svg></a>
         </nav>
       </div>
     </section>
@@ -369,7 +374,7 @@
       <div class="quick__top">
         <h2 id="quickTitle">Arco</h2>
         <div class="quick__price-row">
-          <span class="quick__price" id="quickPrice">Br 372,000</span>
+          <span class="quick__price" id="quickPrice">ETB 372,000</span>
           <span class="quick__rating"><svg class="icon"><use href="#i-star"/></svg><b id="quickRating">4.9</b> (<span id="quickReviews">128</span>)</span>
         </div>
         <p class="quick__desc" id="quickDesc"></p>
@@ -395,7 +400,7 @@
           <span id="quickQty">1</span>
           <button data-qty="1" aria-label="Increase quantity"><svg class="icon"><use href="#i-plus"/></svg></button>
         </div>
-        <button class="btn btn--ink quick__add" data-quick-add>Add to bag <span id="quickAddPrice" hidden>Br 372,000</span></button>
+        <button class="btn btn--ink quick__add" data-quick-add>Add to bag <span id="quickAddPrice" hidden>ETB 372,000</span></button>
         <button class="quick__save" data-quick-save aria-label="Save this door"><svg class="icon"><use href="#i-heart"/></svg></button>
       </div>
     </div>
@@ -411,7 +416,7 @@
   </div>
   <div class="drawer__body" id="cartBody"></div>
   <div class="drawer__foot" data-cart-foot hidden>
-    <div class="drawer__line"><span>Subtotal</span><b data-subtotal>Br 0</b></div>
+    <div class="drawer__line"><span>Subtotal</span><b data-subtotal>ETB 0</b></div>
     <button class="btn btn--ink btn--full" data-checkout>Checkout <svg class="icon"><use href="#i-arrow"/></svg></button>
   </div>
 </aside>
@@ -525,8 +530,11 @@
       </div>
 
       <div class="customizer__foot">
-        <b class="customizer__total" id="customizerPrice">Br 372,000</b>
-        <button class="btn btn--ink" data-custom-add>Add to bag <span id="customizerAddPrice" hidden>Br 372,000</span></button>
+        <b class="customizer__total" id="customizerPrice">ETB 372,000</b>
+        <div class="customizer__cta">
+          <button class="btn btn--soft" data-custom-order>Order now</button>
+          <button class="btn btn--ink" data-custom-add>Add to bag <span id="customizerAddPrice" hidden>ETB 372,000</span></button>
+        </div>
       </div>
     </div>
   </div>

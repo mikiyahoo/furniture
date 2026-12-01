@@ -36,7 +36,35 @@ Then open <http://127.0.0.1:8080>.
 - Price recalculates for finish, hardware, accessories and made-to-measure work
 - Customized items enter the bag as a separate line with their own generated preview thumbnail
 
-**Persistence** — cart, saved doors, likes and the follow state are stored in `localStorage`. Checkout is intentionally a concept-store placeholder.
+**Persistence** — cart, saved doors, likes and the follow state are stored in `localStorage`.
+
+## Ordering flow — `order.html`
+
+Bag checkout, "Order now" in the customizer and "New order" in the portal all open the wizard. Steps: **Design** (product; buy as shown / predefined template / custom with 1–20 photos) → **Measure** (height ≤ 2.16 m, width, thickness, or request a visit) → **Options** (color, opening side, key + 4 key types, quality, custom glass, quantity) → **Details** (sign in or register, customer address, separate order location with map pin) → **Review** → **Payment** (pay later / 50% deposit / full, OTP) → order number and next steps. The door preview and the price breakdown update on every change; transport is free above 5 units. The draft is saved, so going back never loses values.
+
+## Portal — `portal.html`
+
+One portal, switch role in the sidebar (or tap the avatar on mobile). All 28 order statuses from the requirements are modelled, with role-specific actions that move an order through the workflow:
+
+| Role | Screens |
+| --- | --- |
+| Customer | My orders, tracking timeline, design approval, confirm or reject final amount, pay, confirm installation, notifications, profile |
+| Seller / Admin | Dashboard, orders (needs action, new, payments, rejected/returned…), order detail, prepare/update payment, send to designer, review final amount, OTP payment processing, send to workshop / installer / salesperson |
+| Designer | Design queue, measurement visits, upload design versions, record measurements, confirm final order & price |
+| Workshop | Production board, readiness checklist, progress updates, mark completed, return for revision |
+| Installer | Today / upcoming / to schedule, schedule, confirm arrival, complete with photos, return |
+| Salesperson | Balance collection, follow-up log, record payment, forward to installer |
+| Super Admin | Overview, all orders, products & templates, configuration, pricing, users & roles, SMS templates, reports, audit log |
+
+Mock data lives in `data.js` and is stored in `localStorage`, so a change made in one role shows up in the others. **Reset demo data** in the sidebar restores the seed. Demo OTP code: `123456`.
+
+```
+data.js     mock catalogue, statuses, seed orders, pricing, workflow store
+ui.js       icons, door preview, modal, OTP, toast, upload helpers
+kit.css     shared components (fields, badges, modal, upload, switches)
+order.*     customer ordering wizard
+portal.*    role portal
+```
 
 ## Files
 

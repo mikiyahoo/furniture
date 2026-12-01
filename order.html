@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order a door — PORTE</title>
+<meta name="description" content="Configure your door, enter measurements and place your order.">
+<meta name="theme-color" content="#F4F7FC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A1B33'/%3E%3Cpath d='M20 48V28a12 12 0 0 1 24 0v20' fill='none' stroke='%231F5FD1' stroke-width='2.5'/%3E%3Cpath d='M32 48V20' stroke='%23F8FAFD' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="order.css">
+</head>
+<body class="app-page order-page">
+  <header class="ow-top">
+    <a class="ow-brand" href="index.html" aria-label="Back to the shop">
+      <svg class="ow-brand__mark" viewBox="0 0 34 44" fill="none" aria-hidden="true"><path d="M3 41V17a14 14 0 0 1 28 0v24" stroke="currentColor" stroke-width="2.4"/><path d="M17 41V3M3 41h28" stroke="currentColor" stroke-width="2.4"/></svg>
+      <span>PORTE</span>
+    </a>
+    <ol class="ow-steps" id="owSteps" aria-label="Order steps"></ol>
+    <div class="ow-top__actions">
+      <a class="btn btn--soft btn--sm" href="portal.html#/customer/orders"><span class="hide-sm">My orders</span><svg class="icon show-sm"><use href="#i-list"/></svg></a>
+    </div>
+  </header>
+
+  <main class="ow" id="ow">
+    <aside class="ow-preview" id="owPreview">
+      <div class="ow-stage">
+        <div class="ow-stage__svg" id="owStage"></div>
+        <div class="ow-stage__tags" id="owTags"></div>
+      </div>
+      <div class="ow-price card" id="owPrice"></div>
+    </aside>
+
+    <section class="ow-panel" id="owPanel" aria-live="polite"></section>
+  </main>
+
+  <div class="ow-bar" id="owBar">
+    <button class="ow-bar__total" data-open-summary aria-label="Show price breakdown">
+      <small>Estimated total</small>
+      <b data-total>ETB 0</b>
+      <svg class="icon"><use href="#i-chevron"/></svg>
+    </button>
+    <div class="ow-bar__nav">
+      <button class="btn btn--soft btn--icon" data-back aria-label="Previous step"><svg class="icon"><use href="#i-back"/></svg></button>
+      <button class="btn btn--ink" data-next><span data-next-label>Continue</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="order.js"></script>
+</body>
+</html>
